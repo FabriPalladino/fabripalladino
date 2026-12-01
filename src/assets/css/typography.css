@@ -1,136 +1,57 @@
-/* Typography — Variable font system */
-
-/* Base body text */
-body,
-p,
-th,
-td,
-ul,
-li,
-blockquote {
-  font-family: "Cabinet Grotesk", "xanti-typewriter-variable", sans-serif;
-  font-variation-settings: normal;
-  font-weight: 400;
-  font-style: normal;
-}
+/* Typography
+   Three voices, as in a newspaper:
+   - serif (mokoko) for body copy, decks and the nameplate
+   - grotesk (Cabinet Grotesk) for headlines
+   - typewriter (xanti) for labels, datelines, navigation and buttons */
 
 body {
+  font-family: var(--fp-font-serif);
   font-size: var(--fp-text-base);
+  font-variation-settings: "opsz" 18, "GRAD" var(--fp-text-GRAD);
   color: var(--fp-text);
   line-height: 1.6;
 }
 
-/* Paragraph */
 p {
   max-width: 38em;
   hyphens: auto;
-  letter-spacing: -0.01em;
-  font-size: var(--fp-text-base);
-  line-height: 1.6;
 }
 
-/* Headings — Cabinet Grotesk */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: "Cabinet Grotesk", "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-variation-settings: normal;
-  font-weight: 700;
-  line-height: 1.1;
+  font-family: var(--fp-font-display);
+  font-weight: 800;
+  line-height: 1.05;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-size: var(--fp-text-hero);
-  font-weight: normal;
-  font-variation-settings:
-    "wght" 900,
-    "wdth" 80,
-    "YTLC" 500,
-    "YTAS" 680,
-    "YTDE" 190,
-    "YTUC" 720,
-    "opsz" 48,
-    "GRAD" var(--fp-text-GRAD);
-  line-height: 1.0;
-}
-
-@media screen and (min-width: 600px) {
-  h1 {
-    font-variation-settings:
-      "wght" 950,
-      "wdth" 85,
-      "YTLC" 500,
-      "YTAS" 715,
-      "YTDE" 190,
-      "YTUC" 735,
-      "opsz" 64,
-      "GRAD" var(--fp-text-GRAD);
-  }
-}
-
-@media screen and (min-width: 900px) {
-  h1 {
-    font-variation-settings:
-      "wght" 1000,
-      "wdth" 94,
-      "YTLC" 500,
-      "YTAS" 730,
-      "YTDE" 220,
-      "YTUC" 750,
-      "opsz" 80,
-      "GRAD" var(--fp-text-GRAD);
-  }
+  font-size: var(--fp-text-3xl);
 }
 
 h2 {
-  font-size: var(--fp-text-3xl);
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-h3 {
   font-size: var(--fp-text-2xl);
 }
 
-h4 {
+h3 {
   font-size: var(--fp-text-xl);
 }
 
-h5 {
+h4 {
   font-size: var(--fp-text-lg);
 }
 
+h5,
 h6 {
   font-size: var(--fp-text-base);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
 }
 
-/* Blockquote */
-blockquote {
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-size: var(--fp-text-xl);
-  font-variation-settings:
-    "wght" 400,
-    "wdth" 80,
-    "YTDE" 190,
-    "opsz" 40,
-    "GRAD" var(--fp-text-GRAD);
-  line-height: 1.2;
-  border-left: 4px solid var(--fp-accent);
-  padding-block: var(--fp-space-sm);
-  padding-left: var(--fp-space-md);
-  color: var(--fp-text-muted);
-}
-
-/* Links */
 a {
-  font-family: "xanti-typewriter-variable", monospace;
   color: var(--fp-accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -141,30 +62,53 @@ a:hover {
   color: var(--fp-text);
 }
 
-/* Strong */
-strong {
-  font-variation-settings: "wght" 700;
+:focus-visible {
+  outline: 3px solid var(--fp-accent);
+  outline-offset: 3px;
 }
 
-/* Small */
+strong {
+  font-weight: 700;
+}
+
+em {
+  font-style: italic;
+}
+
 small {
   font-size: var(--fp-text-sm);
   color: var(--fp-text-muted);
 }
 
-/* Mark */
-mark {
-  background: transparent;
+/* Utility voices */
+.t-mono {
+  font-family: var(--fp-font-mono);
+  font-size: var(--fp-text-sm);
+  letter-spacing: 0.04em;
+}
+
+.t-label {
+  font-family: var(--fp-font-mono);
+  font-size: var(--fp-text-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--fp-text-faint);
+}
+
+.t-label--accent {
   color: var(--fp-accent);
-  font-weight: normal;
+}
+
+.t-deck {
+  font-family: var(--fp-font-serif);
+  font-style: italic;
+  font-size: var(--fp-text-lg);
+  line-height: 1.4;
+  color: var(--fp-text-muted);
+  max-width: 34em;
 }
 
 /* Font loading states */
 .wf-inactive body {
-  font-family: Georgia, "Times New Roman", serif;
   letter-spacing: 0;
-}
-
-.wf-active body {
-  font-family: "Cabinet Grotesk", "xanti-typewriter-variable", sans-serif;
 }

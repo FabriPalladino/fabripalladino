@@ -1,0 +1,30 @@
+[
+  {
+    "id": "design-system",
+    "head": "Wanted: one design system",
+    "body": "Several products, several sets of buttons? Guidelines, web components and npm releases, delivered and adopted.",
+    "proof": "Council design system",
+    "proofUrl": "/work/council-design-system/"
+  },
+  {
+    "id": "refactor",
+    "head": "Frontend slow to change?",
+    "body": "Experienced refactorer available. Works in place, no risky rewrite.",
+    "proof": "Council website",
+    "proofUrl": "/work/council-frontend-architecture/"
+  },
+  {
+    "id": "accessibility",
+    "head": "WCAG deadline approaching",
+    "body": "Audit, fix the markup, keep it fixed in the components.",
+    "proof": "Accessibility work",
+    "proofUrl": "/work/council-accessibility/"
+  },
+  {
+    "id": "coding-agents",
+    "head": "Curious about coding agents?",
+    "body": "Team workflows with AI agents that keep review quality up.",
+    "proof": "Agentic AI certification, 2026",
+    "proofUrl": "/resume/"
+  }
+]

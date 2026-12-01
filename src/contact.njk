@@ -1,29 +1,42 @@
 ---
 layout: layouts/page.njk
 title: "Contact"
-description: "Contact Fabrizio Palladino — Senior Frontend Developer"
+description: "Contact Fabrizio Palladino, senior frontend developer in Brussels. Available for B2B missions from February 2027."
 wide: true
 ---
-<section class="hero">
-  <h1 data-reveal>Get in Touch</h1>
-  <p class="hero__subtitle" data-reveal data-reveal-delay="1">
-    Email is always welcome. Here's where you'll find me.
-  </p>
-</section>
-
-<section class="section section--border">
-  <div class="grid">
-    <div class="card" data-reveal data-reveal-delay="1">
-      <h3 class="card__title">LinkedIn</h3>
-      <p class="card__text"><a href="https://www.linkedin.com/in/fabripalladino/" target="_blank" rel="noopener noreferrer">linkedin.com/in/fabripalladino</a></p>
-    </div>
-    <div class="card" data-reveal data-reveal-delay="2">
-      <h3 class="card__title">GitHub</h3>
-      <p class="card__text"><a href="https://github.com/fabripalladino" target="_blank" rel="noopener noreferrer">github.com/fabripalladino</a></p>
-    </div>
-    <div class="card" data-reveal data-reveal-delay="3">
-      <h3 class="card__title">Email</h3>
-      <p class="card__text"><a href="mailto:{{ meta.email }}">{{ meta.email }}</a></p>
-    </div>
+<header class="page-head">
+  <div class="page-head__main">
+    <p class="t-label">Letters to the editor</p>
+    <h1 class="headline">Get in touch</h1>
   </div>
-</section>
+  <p class="page-head__aside">Email is always welcome. {{ meta.availability }}, for missions in Belgium or remote.</p>
+</header>
+
+<div class="split">
+  <section class="split__main" aria-labelledby="reply-title">
+    <div class="section-head">
+      <h2 id="reply-title">Reply to an ad</h2>
+      <p class="t-mono">Each one opens an email with the subject filled in.</p>
+    </div>
+    <ul class="reply-list">
+      {% for ad in usecases %}
+        <li id="ad-{{ ad.id }}" class="reply-list__item" data-reply-item="{{ ad.id }}">
+          <a href="mailto:{{ meta.email }}?subject={{ ('Re: ' + ad.head) | urlencode }}">
+            <span class="ad__head">{{ ad.head }}</span>
+            <span class="reply-list__body">{{ ad.body }}</span>
+            <span class="t-label t-label--accent">Write about this <span aria-hidden="true">→</span></span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  <aside class="split__side" aria-labelledby="channels-title">
+    <div class="section-head"><h2 id="channels-title">Channels</h2></div>
+    <dl class="channels">
+      <div><dt class="t-label">Email</dt><dd><a href="mailto:{{ meta.email }}">{{ meta.email }}</a></dd></div>
+      <div><dt class="t-label">LinkedIn</dt><dd><a href="https://www.linkedin.com/in/fabripalladino/" rel="noopener noreferrer">linkedin.com/in/fabripalladino</a></dd></div>
+      <div><dt class="t-label">GitHub</dt><dd><a href="https://github.com/fabripalladino" rel="noopener noreferrer">github.com/fabripalladino</a></dd></div>
+    </dl>
+  </aside>
+</div>

@@ -1,50 +1,58 @@
 ---
 layout: layouts/page.njk
 title: "About"
-description: "About Fabrizio Palladino — Senior Frontend Developer"
+description: "About Fabrizio Palladino, senior frontend developer in Brussels, freelance since 2016, mostly for EU institutions."
 wide: true
 ---
-<section class="hero">
-  <h1 data-reveal>About Me</h1>
-  <p class="hero__subtitle" data-reveal data-reveal-delay="1">
-    Some background on who I am — and what I'm trying to understand.
-  </p>
-</section>
+<header class="page-head">
+  <div class="page-head__main">
+    <p class="t-label">Profile</p>
+    <h1 class="headline">About me</h1>
+  </div>
+  <p class="page-head__aside">Some background on who I am, and what I’m trying to understand.</p>
+</header>
 
-<section class="section section--border">
-  <div data-reveal>
-    <h2>Who I Am</h2>
-    <img src="/assets/images/avatar.png" alt="Illustrated portrait of Fabrizio Palladino" class="about__portrait">
-    <p style="margin-top: var(--fp-space-sm);">
-      I'm a senior frontend developer with ten years of freelance work in Brussels, most of it for EU institutions.
-      Since 2020 I've worked at the Council of the European Union, where my role covers the frontend end to end: advising on UX, maintaining and refactoring the frontend architecture of the Council's website, and building the Council's design system from scratch, a library of web components distributed via npm and used by the Council's website and two third-party projects.
+<div class="split split--side-first">
+  <aside class="split__side">
+    <figure class="id-card">
+      <p class="id-card__head t-label">Press pass · {{ meta.location }}</p>
+      <img src="/assets/images/avatar.png" alt="Illustrated portrait of Fabrizio Palladino" class="id-card__photo" width="320" height="320">
+      <figcaption>
+        <dl class="id-card__fields">
+          <div><dt class="t-label">Name</dt><dd>{{ meta.author }}</dd></div>
+          <div><dt class="t-label">Beat</dt><dd>Design systems, frontend architecture, accessibility</dd></div>
+          <div><dt class="t-label">Based in</dt><dd>{{ meta.location }}, since {{ meta.established }}</dd></div>
+          <div><dt class="t-label">Languages</dt><dd>Italian, English, French</dd></div>
+        </dl>
+      </figcaption>
+    </figure>
+  </aside>
+
+  <div class="split__main prose">
+    <h2>Who I am</h2>
+    <p>
+      I’m a senior frontend developer with ten years of freelance work in Brussels, most of it for EU institutions.
+      Since 2020 I’ve worked at the Council of the European Union, where my role covers the frontend end to end: advising on UX, maintaining and refactoring the frontend architecture of the Council’s website, and building the Council’s design system from scratch, a library of web components distributed via npm and used by the Council’s website and two third-party projects.
     </p>
-    <p style="margin-top: var(--fp-space-sm);">
+    <p>
       I came to frontend from the humanities. My degree combined digital communication, publishing management and behavioural science, and I learned frontend hands-on, by building.
       That mix lets me explain ideas clearly and lead conversations with stakeholders, and it shapes how I build: semantic, well-structured markup and interfaces that fit the people who use them.
     </p>
-    <p style="margin-top: var(--fp-space-sm);">
-      The work I care about most lives below the framework layer — in semantics, in accessibility, in the parts of an interface most users never name but always feel.
+    <p>
+      The work I care about most lives below the framework layer: in semantics, in accessibility, in the parts of an interface most users never name but always feel.
     </p>
-    <blockquote style="margin-top: var(--fp-space-md);">
-      Frameworks change every year, people don't.
-    </blockquote>
-  </div>
-</section>
+    <blockquote><p>Frameworks change every year, people don’t.</p></blockquote>
 
-<section class="section section--border">
-  <div data-reveal>
-    <h2>What I Work On</h2>
-    <ul style="margin-top: var(--fp-space-sm); padding-left: var(--fp-space-md); list-style: disc;">
+    <h2>What I work on</h2>
+    <ul>
       <li>Frontend architecture, and refactoring existing codebases</li>
       <li>UX advice and accessible interfaces (WCAG)</li>
       <li>Design systems and component libraries (Web Components, TypeScript)</li>
       <li>AI-assisted development with coding agents</li>
     </ul>
-    <p style="margin-top: var(--fp-space-sm);">
+    <p>
       I work B2B through my company, Ryoma, on missions in Belgium or remotely.
-      <a href="/resume/" class="cta-link">See my resume</a>
+      Read the <a href="/work/">case files</a> or <a href="/resume/">my resume</a>.
     </p>
   </div>
-</section>
-
+</div>

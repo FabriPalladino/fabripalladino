@@ -1,11 +1,11 @@
-<footer class="footer">
-  <div class="container container--wide footer__inner">
-    <p>&copy; {% year %} Fabrizio Palladino</p>
-
-    <div class="footer__links">
-      <a href="https://www.linkedin.com/in/fabripalladino/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/fabripalladino" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="mailto:{{ meta.email }}">Email</a>
-    </div>
+<footer class="colophon">
+  <div class="container container--wide colophon__inner">
+    <p class="colophon__line">Published in {{ meta.location }} by Ryoma · B2B missions in Belgium or remote</p>
+    <ul class="colophon__links">
+      <li><a href="https://www.linkedin.com/in/fabripalladino/" rel="noopener noreferrer">LinkedIn</a></li>
+      <li><a href="https://github.com/fabripalladino" rel="noopener noreferrer">GitHub</a></li>
+      <li><a href="mailto:{{ meta.email }}">Email</a></li>
+    </ul>
+    <p class="colophon__line colophon__line--small">&copy; {% year %} {{ meta.author }}</p>
   </div>
 </footer>

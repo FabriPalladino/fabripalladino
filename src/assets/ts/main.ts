@@ -1,12 +1,12 @@
 import { initDarkMode } from "./dark-mode";
 import { initScrollReveal } from "./scroll-reveal";
 import { initFonts } from "./fonts";
-import { initMobileMenu } from "./mobile-menu";
+import { initClassifieds } from "./classifieds";
 
 initDarkMode();
 initFonts();
 
 document.addEventListener("DOMContentLoaded", () => {
   initScrollReveal();
-  initMobileMenu();
+  initClassifieds();
 });

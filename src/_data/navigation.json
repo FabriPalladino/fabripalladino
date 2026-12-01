@@ -1,6 +1,8 @@
 [
+  { "label": "Case files", "url": "/work/" },
+  { "label": "Use cases", "url": "/#use-cases" },
+  { "label": "Field notes", "url": "/blog/" },
   { "label": "About", "url": "/about/" },
   { "label": "Resume", "url": "/resume/" },
-  { "label": "Blog", "url": "/blog/" },
   { "label": "Contact", "url": "/contact/" }
 ]

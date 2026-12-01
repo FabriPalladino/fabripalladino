@@ -1,22 +1,24 @@
 ---
 layout: layouts/base.njk
 ---
-<article class="container">
-  <header class="article__header">
-    <div class="article__meta">
-      <time datetime="{{ date | readableDate }}">{{ date | readableDate }}</time>
+{% set seriesLabel = tags | seriesName(series) %}
+<article class="container container--wide">
+  <header class="page-head page-head--article">
+    <div class="page-head__main">
+      <p class="t-label t-label--accent">
+        {% if seriesLabel %}{{ seriesLabel }} · {% endif %}<time datetime="{{ page.date | isoDate }}">{{ page.date | shortDate }}</time> · {{ content | readingTime }} min read
+      </p>
+      <h1 class="headline">{{ title }}</h1>
+      {% if description %}<p class="t-deck">{{ description }}</p>{% endif %}
+      <p class="byline">By {{ meta.author }}</p>
     </div>
-    <h1>{{ title }}</h1>
-    {% if description %}
-      <p class="hero__subtitle">{{ description }}</p>
-    {% endif %}
   </header>
 
-  <div class="article__content">
+  <div class="prose prose--dropcap">
     {{ content | safe }}
   </div>
 
-  <a href="/blog/" class="article__back cta-link" style="flex-direction: row-reverse;">
-    <span>Back to blog</span>
-  </a>
+  <nav class="back-link" aria-label="Field notes">
+    <a href="/blog/"><span aria-hidden="true">←</span> All field notes</a>
+  </nav>
 </article>

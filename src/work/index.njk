@@ -1,0 +1,31 @@
+---
+layout: layouts/page.njk
+title: "Case files"
+description: "Case files by Fabrizio Palladino: design systems, frontend architecture, accessibility and experiments, with the situation, the work and what is in use today."
+wide: true
+permalink: /work/
+eleventyExcludeFromCollections: true
+---
+<header class="page-head">
+  <div class="page-head__main">
+    <p class="t-label">Archive · {{ collections.work.length }} files</p>
+    <h1 class="headline">Case files</h1>
+  </div>
+  <p class="page-head__aside">Each file covers the situation, what I did, and what is still in use. Most of the work is for EU institutions in Brussels.</p>
+</header>
+
+<ol class="file-list">
+  {% for item in collections.work %}
+    <li>
+      <a class="file-row" href="{{ item.url }}">
+        <span class="file-row__no t-label">File {{ "0" if loop.index < 10 }}{{ loop.index }}</span>
+        <span class="file-row__main">
+          <span class="t-label t-label--accent">{{ item.data.discipline }}</span>
+          <span class="file-row__title">{{ item.data.title }}</span>
+          <span class="file-row__desc">{{ item.data.description }}</span>
+        </span>
+        <span class="file-row__meta t-label">{{ item.data.client }}<br>{{ item.data.years }}</span>
+      </a>
+    </li>
+  {% endfor %}
+</ol>

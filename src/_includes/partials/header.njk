@@ -1,42 +1,40 @@
-<header class="header">
-  <div class="container container--wide header__inner">
-    <a href="/" class="header__logo">FabriPalladino</a>
+{% set isHome = page.url == "/" %}
+<header class="masthead{% if not isHome %} masthead--compact{% endif %}">
+  <div class="container container--wide">
+    <div class="masthead__strip">
+      <span class="masthead__dateline">
+        <span>Est. {{ meta.established }} · {{ meta.location }}</span>
+        <span class="masthead__date">{% dateline %}</span>
+      </span>
 
-    <div class="header__cluster">
-      <nav class="header__nav" aria-label="Main navigation">
-        {% for item in navigation %}
-          <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>
-            {{ item.label }}
-          </a>
-        {% endfor %}
-      </nav>
-
-      <div class="header__actions">
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode">
-          <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="5"></circle>
-            <line x1="12" y1="1" x2="12" y2="3"></line>
-            <line x1="12" y1="21" x2="12" y2="23"></line>
-            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-            <line x1="1" y1="12" x2="3" y2="12"></line>
-            <line x1="21" y1="12" x2="23" y2="12"></line>
-            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-          </svg>
-          <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-          </svg>
+      <div class="edition-switch" role="group" aria-label="Choose the edition">
+        <button type="button" class="edition-switch__btn" data-edition="light" aria-pressed="false">
+          <span aria-hidden="true">☀</span> Morning<span class="edition-switch__long"> edition</span>
         </button>
-
-        <button class="header__menu-toggle" type="button" aria-expanded="false" aria-controls="header-drawer" aria-label="Menu">
-          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
-          </svg>
+        <button type="button" class="edition-switch__btn" data-edition="dark" aria-pressed="false">
+          <span aria-hidden="true">☾</span> Evening<span class="edition-switch__long"> edition</span>
         </button>
       </div>
+
+      <a class="masthead__availability" href="/contact/">{{ meta.availability }} <span aria-hidden="true">→</span></a>
     </div>
+
+    <div class="masthead__plate">
+      {% if isHome %}
+        <h1 class="nameplate"><a href="/">{{ meta.author }}</a></h1>
+      {% else %}
+        <a class="nameplate" href="/">{{ meta.author }}</a>
+      {% endif %}
+      <p class="masthead__tagline">{{ meta.tagline }}</p>
+    </div>
+
+    <nav class="sections" aria-label="Sections">
+      <ul class="sections__list">
+        {% for item in navigation %}
+          {% set current = page.url == item.url or (item.url != "/" and item.url.indexOf("#") == -1 and page.url.indexOf(item.url) == 0) %}
+          <li><a href="{{ item.url }}"{% if current %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
   </div>
 </header>

@@ -1,31 +1,48 @@
 ---
 layout: layouts/page.njk
-title: "Blog"
-description: "Blog by Fabrizio Palladino — Senior Frontend Developer"
+title: "Field notes"
+description: "Field notes by Fabrizio Palladino: interfaces, products and everyday systems."
 wide: true
 ---
-<section class="hero">
-  <h1 data-reveal>Blog</h1>
-  <p class="hero__subtitle" data-reveal data-reveal-delay="1">
-    Where I think out loud about interfaces, products, and everyday systems.
-  </p>
-</section>
+<header class="page-head">
+  <div class="page-head__main">
+    <p class="t-label">Opinion &amp; columns</p>
+    <h1 class="headline">Field notes</h1>
+  </div>
+  <p class="page-head__aside">Where I think out loud about interfaces, products, and everyday systems.</p>
+</header>
 
-<section class="section section--border">
-  {% set posts = collections.blog %}
-  {% if posts.length > 0 %}
-    {% for post in posts %}
-      <div class="post-list__item" data-reveal>
-        <a href="{{ post.url }}" class="post-list__link">
-          <h2 class="post-list__title">{{ post.data.title }}</h2>
-          <p class="post-list__meta">{{ post.date | readableDate }}</p>
-          {% if post.data.description %}
-            <p class="post-list__description">{{ post.data.description }}</p>
-          {% endif %}
-        </a>
-      </div>
-    {% endfor %}
-  {% else %}
-    <p data-reveal>Blog posts coming soon.</p>
-  {% endif %}
-</section>
+<div class="split">
+  <section class="split__main" aria-labelledby="latest-title">
+    <div class="section-head"><h2 id="latest-title">Latest</h2></div>
+    {% set posts = collections.blog %}
+    {% if posts.length > 0 %}
+      <ol class="note-list">
+        {% for post in posts %}
+          {% set s = post.data.tags | seriesName(series) %}
+          <li>
+            <a class="note" href="{{ post.url }}">
+              <span class="t-label t-label--accent">{% if s %}{{ s }} · {% endif %}<time datetime="{{ post.date | isoDate }}">{{ post.date | shortDate }}</time></span>
+              <span class="note__title">{{ post.data.title }}</span>
+              {% if post.data.description %}<span class="note__desc">{{ post.data.description }}</span>{% endif %}
+            </a>
+          </li>
+        {% endfor %}
+      </ol>
+    {% else %}
+      <p>Field notes coming soon.</p>
+    {% endif %}
+  </section>
+
+  <aside class="split__side" aria-labelledby="columns-title">
+    <div class="section-head"><h2 id="columns-title">Columns</h2></div>
+    <dl class="column-list">
+      {% for s in series %}
+        <div>
+          <dt>{{ s.name }}</dt>
+          <dd>{{ s.desc }}</dd>
+        </div>
+      {% endfor %}
+    </dl>
+  </aside>
+</div>

@@ -1,33 +1,61 @@
-export function initDarkMode(): void {
-  const root = document.documentElement;
-  const stored = localStorage.getItem("theme");
+/* Morning edition (light) and Evening edition (dark).
+   The inline script in base.njk sets data-theme before first paint;
+   this module keeps the edition switch in sync and stores the choice. */
 
-  // Apply stored preference or system preference
-  if (stored) {
-    root.setAttribute("data-theme", stored);
-  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    root.setAttribute("data-theme", "dark");
-  } else {
-    root.setAttribute("data-theme", "light");
+type Edition = "light" | "dark";
+
+const STORAGE_KEY = "theme";
+
+function readStored(): Edition | null {
+  try {
+    const value = localStorage.getItem(STORAGE_KEY);
+    return value === "light" || value === "dark" ? value : null;
+  } catch {
+    return null;
   }
+}
 
-  // Listen for system preference changes
-  window
-    .matchMedia("(prefers-color-scheme: dark)")
-    .addEventListener("change", (e) => {
-      if (!localStorage.getItem("theme")) {
-        root.setAttribute("data-theme", e.matches ? "dark" : "light");
-      }
+function store(edition: Edition): void {
+  try {
+    localStorage.setItem(STORAGE_KEY, edition);
+  } catch {
+    /* Storage can be blocked; the choice then lasts for this page only */
+  }
+}
+
+function syncButtons(edition: Edition): void {
+  document
+    .querySelectorAll<HTMLButtonElement>("[data-edition]")
+    .forEach((button) => {
+      button.setAttribute(
+        "aria-pressed",
+        String(button.dataset.edition === edition),
+      );
     });
+}
 
-  // Toggle button
+function apply(edition: Edition): void {
+  document.documentElement.setAttribute("data-theme", edition);
+  syncButtons(edition);
+}
+
+export function initDarkMode(): void {
+  const media = window.matchMedia("(prefers-color-scheme: dark)");
+  const initial: Edition = readStored() ?? (media.matches ? "dark" : "light");
+  apply(initial);
+
+  // Follow the system setting until the reader picks an edition
+  media.addEventListener("change", (e) => {
+    if (!readStored()) apply(e.matches ? "dark" : "light");
+  });
+
   document.addEventListener("click", (e) => {
-    const toggle = (e.target as HTMLElement).closest(".theme-toggle");
-    if (!toggle) return;
-
-    const current = root.getAttribute("data-theme");
-    const next = current === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    localStorage.setItem("theme", next);
+    const target = e.target;
+    if (!(target instanceof Element)) return;
+    const button = target.closest<HTMLButtonElement>("[data-edition]");
+    if (!button) return;
+    const edition = button.dataset.edition === "dark" ? "dark" : "light";
+    apply(edition);
+    store(edition);
   });
 }

@@ -1,91 +1,106 @@
 ---
 layout: layouts/base.njk
 title: ""
-description: "Fabrizio Palladino — Senior Frontend Developer"
+description: "Fabrizio Palladino, senior frontend developer in Brussels: design systems, frontend architecture and accessibility. Case files and use cases."
 ---
-<section class="hero">
-  <div class="container container--wide">
-    <h1 class="hero__title" data-reveal>Fabrizio Palladino</h1>
-    <p class="hero__subtitle" data-reveal data-reveal-delay="1">Senior frontend developer, working between interfaces and the people who use them.</p>
-    <p class="hero__intro" data-reveal data-reveal-delay="2">
-      I work across UX, frontend architecture and design systems.
-      Freelance in Brussels since 2016, mostly for EU institutions: at the Council of the European Union I cover the frontend end to end, and built its design system from scratch.
-    </p>
-  </div>
-</section>
+{% set files = collections.work %}
+{% set lead = files | featured %}
+{% set latest = collections.blog | first %}
+<div class="container container--wide">
 
-<section class="section section--border">
-  <div class="container container--wide">
-    <div data-reveal>
-      <h2>About Me</h2>
-      <p style="margin-top: var(--fp-space-sm);">
-        I came to frontend from the humanities, with a degree that combined digital communication, publishing management and behavioural science, and I learned the craft hands-on, by building.
-        That background still shapes how I work: semantic, well-structured markup, and interfaces that fit the people who use them and the content they carry.
-      </p>
-      <p style="margin-top: var(--fp-space-sm);">
-        <a href="/about/" class="cta-link">Learn more about me</a>
-      </p>
-    </div>
-  </div>
-</section>
-
-<section class="section section--border">
-  <div class="container container--wide">
-    <h2 data-reveal>What's usually on my mind</h2>
-    <dl class="stream-list" data-reveal style="margin-top: var(--fp-space-md);">
-      <div class="stream-list__item">
-        <dt class="stream-list__name">UX in the Kitchen</dt>
-        <dd class="stream-list__desc">Cooking as a behavioral lab. Mise en place, working memory, the parts a recipe quietly assumes.</dd>
-      </div>
-      <div class="stream-list__item">
-        <dt class="stream-list__name">Field Notes</dt>
-        <dd class="stream-list__desc">From the day job. The small moments where a design assumption met a real user.</dd>
-      </div>
-      <div class="stream-list__item">
-        <dt class="stream-list__name">Everyday Systems</dt>
-        <dd class="stream-list__desc">Non-digital interfaces: ticket gates, signage, train stations. The lens applies beyond screens.</dd>
-      </div>
-      <div class="stream-list__item">
-        <dt class="stream-list__name">Reading the Field</dt>
-        <dd class="stream-list__desc">Notes on books and papers that shape how I think — Norman, Krug, Kahneman, and the quieter voices in between.</dd>
-      </div>
-      <div class="stream-list__item">
-        <dt class="stream-list__name">Three Things</dt>
-        <dd class="stream-list__desc">A short recurring post. Three things I noticed this month — at work, at home, somewhere in between.</dd>
-      </div>
-      <div class="stream-list__item">
-        <dt class="stream-list__name">Letters</dt>
-        <dd class="stream-list__desc">Longer essays for when an idea needs more space. Less frequent, more meditative.</dd>
-      </div>
-    </dl>
-    <p style="margin-top: var(--fp-space-md);" data-reveal>
-      <a href="/blog/" class="cta-link">Browse the blog</a>
-    </p>
-  </div>
-</section>
-
-<section class="section section--border">
-  <div class="container container--wide">
-    <h2 data-reveal>Latest Posts</h2>
-    <div style="margin-top: var(--fp-space-md);">
-      {% set posts = collections.blog %}
-      {% if posts.length > 0 %}
-        {% for post in posts %}
-          {% if loop.index <= 3 %}
-            <div class="post-list__item" data-reveal>
-              <a href="{{ post.url }}" class="post-list__link">
-                <h3 class="post-list__title">{{ post.data.title }}</h3>
-                <p class="post-list__meta">{{ post.date | readableDate }}</p>
-                {% if post.data.description %}
-                  <p class="post-list__description">{{ post.data.description }}</p>
-                {% endif %}
-              </a>
-            </div>
-          {% endif %}
+  <section class="front" aria-labelledby="lead-title">
+    <article class="lead">
+      <span class="lead__letter" aria-hidden="true">{{ lead.data.discipline | first }}</span>
+      <p class="t-label t-label--accent">Lead story · {{ lead.data.discipline }}</p>
+      <h2 class="lead__title" id="lead-title"><a href="{{ lead.url }}">{{ lead.data.title }}</a></h2>
+      <p class="t-deck lead__deck">{{ lead.data.description }}</p>
+      <p class="byline">By {{ meta.author }} · {{ lead.data.role | replace("Senior frontend developer · ", "") }}</p>
+      <div class="lead__body columns">
+        {% for para in lead.data.lead %}
+          <p{% if loop.first %} class="dropcap"{% endif %}>{% if loop.first %}<span class="lead__place">{{ meta.location | upper }}.</span> {% endif %}{{ para }}</p>
         {% endfor %}
-      {% else %}
-        <p data-reveal>Blog posts coming soon.</p>
+        <p><a class="more-link" href="{{ lead.url }}">Continued in the case file <span aria-hidden="true">→</span></a></p>
+      </div>
+    </article>
+
+    <aside class="front__side">
+      <figure class="exhibit">
+        <div class="exhibit__plate">
+          <span class="exhibit__note">↕ 12 · ↔ 24 padding</span>
+          <span class="exhibit__outline">
+            <a class="button" href="/contact/">Start a project <span aria-hidden="true">→</span></a>
+          </span>
+          <ul class="exhibit__specs">
+            <li>focus ring 3px</li>
+            <li><span class="only-morning">contrast 8.3:1</span><span class="only-evening">contrast 8.5:1</span></li>
+            <li>radius 2</li>
+          </ul>
+        </div>
+        <figcaption><strong>Exhibit 00.</strong> The primary button, taken apart. Switch the edition: the same component, re-inked for the evening.</figcaption>
+      </figure>
+
+      {% if lead.data.facts %}
+        <div class="numbers">
+          <p class="t-label">By the numbers</p>
+          {% for fact in lead.data.facts %}
+            <div class="numbers__row"><span>{{ fact.label }}</span><strong>{{ fact.value }}</strong></div>
+          {% endfor %}
+        </div>
       {% endif %}
-    </div>
+    </aside>
+  </section>
+
+  <section class="stories" aria-labelledby="stories-title">
+    <h2 class="visually-hidden" id="stories-title">More case files</h2>
+    {% for item in files | exceptUrl(lead.url) | limit(4) %}
+      <a class="story" href="{{ item.url }}">
+        <span class="t-label t-label--accent">{{ item.data.discipline }}</span>
+        <h3 class="story__title">{{ item.data.title }}</h3>
+        <p class="story__body">{{ item.data.description }}</p>
+        <span class="t-label story__where">{{ item.data.client }} · {{ item.data.years }}</span>
+      </a>
+    {% endfor %}
+  </section>
+
+  <div class="split split--front">
+    <section class="split__main classifieds" id="use-cases" aria-labelledby="classifieds-title">
+      <div class="section-head">
+        <h2 id="classifieds-title">Classifieds</h2>
+        <p class="t-mono">Circle the ad that sounds like your team.</p>
+      </div>
+      <ul class="classifieds__grid">
+        {% for ad in usecases %}
+          <li>
+            <button type="button" class="ad" aria-pressed="false" data-ad="{{ ad.id }}" data-head="{{ ad.head }}" data-proof="{{ ad.proofUrl }}">
+              <span class="ad__head">{{ ad.head }}</span>
+              <span class="ad__body">{{ ad.body }}</span>
+              <span class="ad__ref">Ref: {{ ad.proof }}</span>
+              <svg class="ad__ring" aria-hidden="true" viewBox="0 0 300 200" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M150 8 C 255 6, 296 50, 292 104 C 288 160, 220 194, 140 192 C 60 190, 6 152, 10 98 C 14 46, 70 12, 168 14" /></svg>
+            </button>
+          </li>
+        {% endfor %}
+      </ul>
+      <div class="reply-slip" data-reply-slip hidden>
+        <p class="reply-slip__text"><span aria-hidden="true">✂</span> Reply slip · You circled: <strong data-reply-head></strong></p>
+        <div class="reply-slip__actions">
+          <a class="more-link" data-reply-proof href="/work/">See the case file</a>
+          <a class="button button--ink" data-reply-link href="/contact/">Reply to this ad <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <noscript><p class="t-mono"><a href="/contact/">Reply to any ad by letter →</a></p></noscript>
+    </section>
+
+    <aside class="split__side opinion" aria-labelledby="opinion-title">
+      <h2 class="opinion__title" id="opinion-title">Opinion</h2>
+      <blockquote class="opinion__quote"><p>“Frameworks change every year, people don’t.”</p></blockquote>
+      {% if latest %}
+        <a class="opinion__post" href="{{ latest.url }}">
+          <span class="t-label">{% set s = latest.data.tags | seriesName(series) %}{% if s %}{{ s }} · {% endif %}{{ latest.date | shortDate }}</span>
+          <span class="opinion__post-title">{{ latest.data.title }}</span>
+          {% if latest.data.description %}<span class="opinion__post-desc">{{ latest.data.description }}</span>{% endif %}
+        </a>
+      {% endif %}
+      <a class="more-link" href="/blog/">All field notes <span aria-hidden="true">→</span></a>
+    </aside>
   </div>
-</section>
+</div>

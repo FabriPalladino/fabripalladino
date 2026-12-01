@@ -1,0 +1,8 @@
+[
+  { "tag": "ux-in-the-kitchen", "name": "UX in the Kitchen", "desc": "Cooking as a behavioral lab. Mise en place, working memory, the parts a recipe quietly assumes." },
+  { "tag": "field-notes", "name": "Field Notes", "desc": "From the day job. The small moments where a design assumption met a real user." },
+  { "tag": "everyday-systems", "name": "Everyday Systems", "desc": "Non-digital interfaces: ticket gates, signage, train stations." },
+  { "tag": "reading-the-field", "name": "Reading the Field", "desc": "Notes on books and papers: Norman, Krug, Kahneman, and the quieter voices in between." },
+  { "tag": "three-things", "name": "Three Things", "desc": "Three things I noticed this month, at work, at home, somewhere in between." },
+  { "tag": "letters", "name": "Letters", "desc": "Longer essays for when an idea needs more space." }
+]

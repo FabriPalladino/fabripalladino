@@ -1,14 +1,30 @@
-/* Design Tokens */
+/* Design Tokens
+   Morning edition = light theme, Evening edition = dark theme.
+   The page is laid out like a newspaper: a paper ground, one ink,
+   one accent (indigo) and a red pen used only for circling ads. */
 :root {
-  /* Colors — Light */
+  /* Colors — Morning edition (light) */
   --fp-bg: #f5f5f0;
   --fp-bg-surface: #ffffff;
+  --fp-bg-sunken: #eae9e1;
   --fp-text: #1a1a1a;
-  --fp-text-muted: #555555;
-  --fp-accent: #557;
-  --fp-border: #e0e0e0;
+  --fp-text-muted: #3d3d38;
+  --fp-text-faint: #55554f;
+  --fp-accent: #3f4380;
+  --fp-on-accent: #f5f5f0;
+  --fp-border: #dcdbd2;
+  --fp-rule: #c9c8be;
+  --fp-pen: #c8372d;
+  --fp-footer-bg: #1a1a1a;
+  --fp-footer-text: #f5f5f0;
+
+  /* Font families (Adobe Fonts kit + Fontshare) */
+  --fp-font-display: "Cabinet Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --fp-font-serif: "mokoko-variable", Georgia, "Times New Roman", serif;
+  --fp-font-mono: "xanti-typewriter-variable", "Courier New", monospace;
 
   /* Spacing */
+  --fp-space-2xs: 0.25rem;
   --fp-space-xs: 0.5rem;
   --fp-space-sm: 1rem;
   --fp-space-md: 2rem;
@@ -17,47 +33,64 @@
   --fp-space-2xl: 8rem;
 
   /* Typography scale (fluid) */
-  --fp-text-sm: clamp(0.875rem, 0.8rem + 0.2vw, 1rem);
-  --fp-text-base: clamp(1.125rem, 0.9rem + 0.3vw, 1.25rem);
-  --fp-text-lg: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
-  --fp-text-xl: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
-  --fp-text-2xl: clamp(2rem, 1.5rem + 1.5vw, 3rem);
-  --fp-text-3xl: clamp(2.5rem, 1.8rem + 2vw, 4rem);
-  --fp-text-hero: clamp(3rem, 2rem + 3vw, 5.5rem);
+  --fp-text-xs: 0.8125rem;
+  --fp-text-sm: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+  --fp-text-base: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  --fp-text-lg: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --fp-text-xl: clamp(1.5rem, 1.25rem + 0.8vw, 2rem);
+  --fp-text-2xl: clamp(2rem, 1.5rem + 1.5vw, 2.75rem);
+  --fp-text-3xl: clamp(2.5rem, 1.6rem + 3vw, 4.5rem);
+  --fp-text-headline: clamp(2.75rem, 1.6rem + 4vw, 5.25rem);
+  --fp-text-nameplate: clamp(2.75rem, 0.6rem + 9.4vw, 9.5rem);
 
   /* Layout */
   --fp-content-width: 720px;
-  --fp-wide-width: 1100px;
+  --fp-wide-width: 1280px;
+  --fp-gutter: clamp(1rem, 3vw, 2.5rem);
 
   /* Transitions */
   --fp-transition: 0.3s ease;
 
-  /* Border radius */
-  --fp-radius: 8px;
+  /* Border radius: square, like paper */
+  --fp-radius: 2px;
 
   /* Variable font axes */
-  --fp-wght-body: 450;
-  --fp-wdth-body: 100;
   --fp-text-GRAD: 88;
 }
 
-/* Dark mode */
+/* Evening edition (dark) */
 [data-theme="dark"] {
-  --fp-bg: #0a0a0a;
-  --fp-bg-surface: #1a1a1a;
-  --fp-text: #e5e5e5;
-  --fp-text-muted: #999999;
-  --fp-accent: #8899bb;
-  --fp-border: #2a2a2a;
+  --fp-bg: #16161a;
+  --fp-bg-surface: #202026;
+  --fp-bg-sunken: #1d1d22;
+  --fp-text: #ecebe4;
+  --fp-text-muted: #c2c1b9;
+  --fp-text-faint: #a5a49c;
+  --fp-accent: #a9adf0;
+  --fp-on-accent: #16161a;
+  --fp-border: #2e2e35;
+  --fp-rule: #3a3a42;
+  --fp-pen: #ff6b5e;
+  --fp-footer-bg: #ecebe4;
+  --fp-footer-text: #16161a;
+  color-scheme: dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --fp-bg: #0a0a0a;
-    --fp-bg-surface: #1a1a1a;
-    --fp-text: #e5e5e5;
-    --fp-text-muted: #999999;
-    --fp-accent: #8899bb;
-    --fp-border: #2a2a2a;
+    --fp-bg: #16161a;
+    --fp-bg-surface: #202026;
+    --fp-bg-sunken: #1d1d22;
+    --fp-text: #ecebe4;
+    --fp-text-muted: #c2c1b9;
+    --fp-text-faint: #a5a49c;
+    --fp-accent: #a9adf0;
+    --fp-on-accent: #16161a;
+    --fp-border: #2e2e35;
+    --fp-rule: #3a3a42;
+    --fp-pen: #ff6b5e;
+    --fp-footer-bg: #ecebe4;
+    --fp-footer-text: #16161a;
+    color-scheme: dark;
   }
 }

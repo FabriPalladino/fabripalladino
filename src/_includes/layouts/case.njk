@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+---
+{% set nextFile = collections.work | nextAfter(page.url) %}
+<article class="container container--wide case-file">
+  <header class="page-head page-head--article">
+    <div class="page-head__main">
+      <p class="t-label">Case file · {{ discipline }} · {{ years }}</p>
+      <h1 class="headline">{{ shortTitle or title }}</h1>
+      <p class="t-deck">{{ description }}</p>
+    </div>
+  </header>
+
+  <div class="split split--side-first">
+    <aside class="split__side">
+      <dl class="file-card">
+        <div><dt class="t-label">Client</dt><dd>{{ client }}</dd></div>
+        <div><dt class="t-label">Role</dt><dd>{{ role }}</dd></div>
+        {% if engagement %}<div><dt class="t-label">Engagement</dt><dd>{{ engagement }}</dd></div>{% endif %}
+        <div><dt class="t-label">Stack</dt><dd>{{ stack }}</dd></div>
+        <div><dt class="t-label">Status</dt><dd class="file-card__status">{{ status }}</dd></div>
+      </dl>
+      {% if facts %}
+        <div class="numbers">
+          <p class="t-label">By the numbers</p>
+          {% for fact in facts %}
+            <div class="numbers__row"><span>{{ fact.label }}</span><strong>{{ fact.value }}</strong></div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </aside>
+
+    <div class="split__main prose">
+      {{ content | safe }}
+    </div>
+  </div>
+
+  {% if nextFile and nextFile.url != page.url %}
+    <nav class="next-file" aria-label="Next case file">
+      <a href="{{ nextFile.url }}">
+        <span class="t-label">Next file</span>
+        <span class="next-file__title">{{ nextFile.data.shortTitle or nextFile.data.title }} <span aria-hidden="true">→</span></span>
+      </a>
+    </nav>
+  {% endif %}
+</article>

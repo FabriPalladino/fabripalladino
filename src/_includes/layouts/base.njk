@@ -1,10 +1,20 @@
 <!DOCTYPE html>
-<html lang="{{ meta.language }}" data-theme>
+<html lang="{{ meta.language }}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   {% include "partials/seo.njk" %}
+
+  <script>
+    /* Pick the edition before first paint, so the page does not flash */
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("theme"); } catch (e) {}
+      var dark = stored ? stored === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+    })();
+  </script>
 
   <link rel="stylesheet" href="https://use.typekit.net/pwr0hmi.css">
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
@@ -25,8 +35,6 @@
 
     {% include "partials/footer.njk" %}
   </div>
-
-  {% include "partials/mobile-drawer.njk" %}
 
   <script type="module" src="/assets/ts/main.ts"></script>
 </body>
