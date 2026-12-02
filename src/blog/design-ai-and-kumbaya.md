@@ -1,5 +1,5 @@
 ---
-title: "Pen and Paper"
+title: "Design, AI and Kumbaya"
 date: 2026-12-01
 description: "Refusing to read anything written with AI is an easy stance once you have made it. For everyone else, it can be the way through the door."
 tags: ["ai", "writing"]
