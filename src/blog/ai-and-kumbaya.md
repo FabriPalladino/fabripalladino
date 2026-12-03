@@ -9,6 +9,8 @@ draft: true
 
 I deeply enjoy it when a conference surprises me. I walk in expecting one thing and walk out with a completely different thought to mull over and cherish.
 
+This time, the surprise was not the good kind.
+
 It seems a trend of late to dress up AI sessions with comforting words, recovering professionals giving each other pats on the shoulder.
 
 And then there are the UX heroes of our industry. You know them: always on the right side of usability, always on the right side of accessibility, and so busy being right that they have lost touch with the messy reality where the work actually happens.
