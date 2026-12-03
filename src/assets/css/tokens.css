@@ -7,6 +7,7 @@
   --fp-text-muted: #555555;
   --fp-accent: #557;
   --fp-border: #e0e0e0;
+  --fp-backdrop: #e4e4db;
 
   /* Spacing */
   --fp-space-xs: 0.5rem;
@@ -48,6 +49,7 @@
   --fp-text-muted: #999999;
   --fp-accent: #8899bb;
   --fp-border: #2a2a2a;
+  --fp-backdrop: #171717;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -58,5 +60,6 @@
     --fp-text-muted: #999999;
     --fp-accent: #8899bb;
     --fp-border: #2a2a2a;
+    --fp-backdrop: #171717;
   }
 }

@@ -3,7 +3,11 @@ layout: layouts/base.njk
 title: ""
 description: "Fabrizio Palladino — Senior Frontend Developer"
 ---
-<section class="hero">
+<section class="hero hero--backdrop">
+  <div class="hero__backdrop" aria-hidden="true">
+    <span class="backdrop-letter backdrop-letter--first">F</span>
+    <span class="backdrop-letter backdrop-letter--second">P</span>
+  </div>
   <div class="container">
     <h1 class="hero__title" data-reveal>Fabrizio Palladino</h1>
     <p class="hero__subtitle" data-reveal data-reveal-delay="1">Senior frontend developer, working between interfaces and the people who use them.</p>
@@ -14,7 +18,8 @@ description: "Fabrizio Palladino — Senior Frontend Developer"
   </div>
 </section>
 
-<section class="section section--border">
+<section class="section section--border section--backdrop">
+  <span class="backdrop-letter backdrop-letter--end" aria-hidden="true">A</span>
   <div class="container">
     <div data-reveal>
       <h2>About Me</h2>
@@ -29,7 +34,8 @@ description: "Fabrizio Palladino — Senior Frontend Developer"
   </div>
 </section>
 
-<section class="section section--border">
+<section class="section section--border section--backdrop">
+  <span class="backdrop-letter backdrop-letter--start" aria-hidden="true">W</span>
   <div class="container">
     <h2 data-reveal>What's usually on my mind</h2>
     <dl class="stream-list" data-reveal style="margin-top: var(--fp-space-md);">
@@ -64,7 +70,8 @@ description: "Fabrizio Palladino — Senior Frontend Developer"
   </div>
 </section>
 
-<section class="section section--border">
+<section class="section section--border section--backdrop">
+  <span class="backdrop-letter backdrop-letter--end" aria-hidden="true">L</span>
   <div class="container">
     <h2 data-reveal>Latest Posts</h2>
     <div style="margin-top: var(--fp-space-md);">

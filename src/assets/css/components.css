@@ -579,3 +579,93 @@
     break-inside: avoid;
   }
 }
+
+/* ————————————————————————————————
+   Background letters (home page)
+   Decorative only: hidden from assistive technology in the markup.
+   ———————————————————————————————— */
+.hero--backdrop,
+.section--backdrop {
+  position: relative;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.backdrop-letter {
+  position: absolute;
+  z-index: -1;
+  font-family: "Bodoni Moda Display", Didot, "Bodoni 72", serif;
+  font-weight: 500;
+  font-size: clamp(20rem, 62vw, 34rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--fp-backdrop);
+  user-select: none;
+  pointer-events: none;
+}
+
+.hero__backdrop .backdrop-letter {
+  top: -0.17em;
+  font-size: clamp(26rem, 78vw, 56rem);
+}
+
+.backdrop-letter--first {
+  right: 54%;
+}
+
+.backdrop-letter--second {
+  left: 53%;
+  font-style: italic;
+}
+
+.section--backdrop > .backdrop-letter {
+  top: -0.52em;
+}
+
+.backdrop-letter--end {
+  left: calc(50% + 2rem);
+}
+
+.backdrop-letter--start {
+  right: calc(50% + 6rem);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero__backdrop .backdrop-letter {
+    animation: backdrop-settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .backdrop-letter--first {
+    --fp-backdrop-from: -6%;
+  }
+
+  .backdrop-letter--second {
+    --fp-backdrop-from: 6%;
+    animation-delay: 0.12s;
+  }
+}
+
+@keyframes backdrop-settle {
+  from {
+    opacity: 0;
+    translate: var(--fp-backdrop-from, 0) 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media print {
+  .backdrop-letter {
+    display: none;
+  }
+}
