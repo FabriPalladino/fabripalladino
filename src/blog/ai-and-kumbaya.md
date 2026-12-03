@@ -1,5 +1,5 @@
 ---
-title: "AI and Kumbaya"
+title: "AI and the Care Bears"
 date: 2026-12-01
 description: "Refusing to read anything written with AI is an easy stance once you have made it. For everyone else, it can be the way through the door."
 tags: ["ai", "writing"]
@@ -7,9 +7,11 @@ layout: layouts/post.njk
 draft: true
 ---
 
-I stopped following a conference series I used to watch closely.
+I deeply enjoy it when conferences surprise you and leave you with that one thought to mull over and cherish.
 
-Not because the talks got worse. Because of the mood. Somewhere along the way, every session on AI started to sound the same: warm, earnest, a little bit Care Bears. Everyone agreeing with everyone. Kumbaya.
+It seems a trend of late to dress up AI sessions with comforting words, recovering professionals giving each other pats on the shoulder.
+
+The UX heroes of our industry all tend to start their talks the same way now: warm, earnest, a little bit Care Bears. Everyone agreeing with everyone. Kumbaya.
 
 One phrase kept coming back: AI slop. And with it, a kind of moral line. One of the organisers said, more or less, that he doesn't answer when he can tell something was written with AI. And that we should take the time to organise our thoughts with pen and paper.
 
