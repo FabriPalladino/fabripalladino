@@ -7,11 +7,13 @@ layout: layouts/post.njk
 draft: true
 ---
 
-I deeply enjoy it when conferences surprise you and leave you with that one thought to mull over and cherish.
+I deeply enjoy it when a conference surprises me. I walk in expecting one thing and walk out with a completely different thought to mull over and cherish.
 
 It seems a trend of late to dress up AI sessions with comforting words, recovering professionals giving each other pats on the shoulder.
 
-The UX heroes of our industry all tend to start their talks the same way now: warm, earnest, a little bit Care Bears. Everyone agreeing with everyone. Kumbaya.
+And then there are the UX heroes of our industry. You know them: always on the right side of usability, always on the right side of accessibility, and so busy being right that they have lost touch with the messy reality where the work actually happens.
+
+They all tend to start their talks the same way now: warm, earnest, a little bit Care Bears. Everyone agreeing with everyone. Kumbaya.
 
 One phrase kept coming back: AI slop. And with it, a kind of moral line. One of the organisers said, more or less, that he doesn't answer when he can tell something was written with AI. And that we should take the time to organise our thoughts with pen and paper.
 
