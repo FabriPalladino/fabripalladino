@@ -1,5 +1,14 @@
 <footer class="footer">
-  <div class="container container--wide footer__inner">
+  <div class="container">
+    <nav class="footer__nav" aria-label="Footer navigation">
+      {% for item in navigation %}
+        <a href="{{ item.url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a>
+      {% endfor %}
+      <a href="#main">Back to top</a>
+    </nav>
+  </div>
+
+  <div class="container footer__inner">
     <p>&copy; {% year %} Fabrizio Palladino</p>
 
     <div class="footer__links">
