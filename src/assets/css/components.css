@@ -3,18 +3,15 @@
    ———————————————————————————————— */
 .header {
   padding: var(--fp-space-md) 0;
-  position: sticky;
-  top: 0;
-  z-index: 10;
-  background-color: var(--fp-bg);
   border-bottom: 1px solid var(--fp-border);
 }
 
 .header__inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--fp-space-sm);
+  gap: var(--fp-space-xs) var(--fp-space-sm);
 }
 
 .header__logo {
@@ -30,16 +27,32 @@
   color: var(--fp-accent);
 }
 
+/* The cluster dissolves so the logo, the navigation and the theme toggle
+   can be ordered separately: on small screens the navigation takes its own
+   row under the logo, always visible, with no menu button. */
 .header__cluster {
-  display: flex;
-  align-items: center;
-  gap: var(--fp-space-sm);
+  display: contents;
 }
 
 .header__nav {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--fp-space-sm);
+  gap: 0 var(--fp-space-sm);
+  order: 3;
+  flex-basis: 100%;
+}
+
+.header__nav a {
+  padding-block: var(--fp-space-xs);
+}
+
+@media (min-width: 600px) {
+  .header__nav {
+    order: 0;
+    flex-basis: auto;
+    margin-left: auto;
+  }
 }
 
 .header__actions {
@@ -116,134 +129,6 @@
 }
 
 /* ————————————————————————————————
-   Mobile menu — hamburger, drawer, backdrop
-   ———————————————————————————————— */
-.header__menu-toggle {
-  background: none;
-  border: 1px solid var(--fp-border);
-  border-radius: var(--fp-radius);
-  cursor: pointer;
-  padding: var(--fp-space-xs);
-  color: var(--fp-text);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  transition: border-color var(--fp-transition), color var(--fp-transition);
-}
-
-.header__menu-toggle:hover {
-  border-color: var(--fp-accent);
-  color: var(--fp-accent);
-}
-
-.header__menu-toggle svg {
-  width: 18px;
-  height: 18px;
-}
-
-@media (max-width: 599px) {
-  .header__nav {
-    display: none;
-  }
-
-  .header__menu-toggle {
-    display: inline-flex;
-  }
-}
-
-.header__drawer {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  right: 0;
-  width: min(85vw, 320px);
-  background: var(--fp-bg-surface);
-  border-left: 1px solid var(--fp-border);
-  padding: var(--fp-space-md);
-  display: flex;
-  flex-direction: column;
-  gap: var(--fp-space-sm);
-  transform: translateX(100%);
-  transition: transform 250ms ease;
-  z-index: 100;
-  overscroll-behavior: contain;
-  touch-action: pan-y;
-}
-
-.header__drawer[data-open="true"] {
-  transform: translateX(0);
-}
-
-.header__drawer-close {
-  background: none;
-  border: 1px solid var(--fp-border);
-  border-radius: var(--fp-radius);
-  cursor: pointer;
-  padding: var(--fp-space-xs);
-  color: var(--fp-text);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  align-self: flex-end;
-  margin-bottom: var(--fp-space-sm);
-  transition: border-color var(--fp-transition), color var(--fp-transition);
-}
-
-.header__drawer-close:hover {
-  border-color: var(--fp-accent);
-  color: var(--fp-accent);
-}
-
-.header__drawer-close svg {
-  width: 18px;
-  height: 18px;
-}
-
-.header__drawer a {
-  display: block;
-  font-size: var(--fp-text-base);
-  text-decoration: none;
-  color: var(--fp-text-muted);
-  padding: var(--fp-space-sm) 0;
-  border-bottom: 1px solid var(--fp-border);
-  transition: color var(--fp-transition);
-}
-
-.header__drawer a:hover,
-.header__drawer a[aria-current="page"] {
-  color: var(--fp-text);
-}
-
-.header__backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.4);
-  z-index: 99;
-  touch-action: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header__drawer {
-    transition: none;
-  }
-}
-
-/* Scroll lock applied to <html> when drawer is open.
-   We deliberately use overflow:hidden rather than the body-fixed pattern
-   because the body-fixed pattern breaks our position:sticky header
-   (sticky degrades to relative when its containing block is taken out
-   of normal flow). Modern iOS Safari (15+) respects overflow:hidden on
-   documentElement, and combined with touch-action:none on the backdrop,
-   touch scrolling is prevented. */
-.scroll-locked {
-  overflow: hidden;
-}
-
-/* ————————————————————————————————
    Footer
    ———————————————————————————————— */
 .footer {
@@ -267,6 +152,25 @@
     justify-content: space-between;
     text-align: left;
   }
+}
+
+.footer__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--fp-space-sm);
+  padding-bottom: var(--fp-space-md);
+}
+
+.footer__nav a {
+  padding-block: var(--fp-space-xs);
+  color: var(--fp-text);
+  text-decoration: none;
+  transition: color var(--fp-transition);
+}
+
+.footer__nav a:hover,
+.footer__nav a[aria-current="page"] {
+  color: var(--fp-accent);
 }
 
 .footer__links {
@@ -341,7 +245,6 @@
    ———————————————————————————————— */
 .stream-list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--fp-space-md);
   margin: 0;
 }

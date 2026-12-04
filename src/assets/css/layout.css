@@ -7,10 +7,6 @@
   padding-inline: var(--fp-space-sm);
 }
 
-.container--wide {
-  max-width: var(--fp-wide-width);
-}
-
 .section {
   padding-block: var(--fp-space-xl);
 }
