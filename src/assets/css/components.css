@@ -348,12 +348,10 @@
   color: var(--fp-text-muted);
 }
 
-/* Reading copy, in rem so it grows with the reader's default font size:
-   about 19px on narrow screens and 21px on wide ones at a 16px root. */
 .article__content {
   max-width: var(--fp-measure);
   padding-bottom: var(--fp-space-xl);
-  font-size: clamp(1.1875rem, 1.0625rem + 0.5vw, 1.3125rem);
+  font-size: var(--fp-text-base);
   line-height: 1.6;
 }
 
