@@ -201,6 +201,12 @@
   padding: var(--fp-space-2xl) 0 var(--fp-space-xl);
 }
 
+@media (max-width: 599px) {
+  .hero {
+    padding-top: 3.5rem;
+  }
+}
+
 .hero__title {
   margin-bottom: var(--fp-space-sm);
 }
@@ -309,6 +315,12 @@
    ———————————————————————————————— */
 .article__header {
   padding: var(--fp-space-xl) 0 var(--fp-space-lg);
+}
+
+@media (max-width: 599px) {
+  .article__header {
+    padding-top: 3.5rem;
+  }
 }
 
 .article__meta {

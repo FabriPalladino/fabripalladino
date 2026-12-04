@@ -17,6 +17,17 @@
   padding-block: 4.5rem;
 }
 
+/* On a phone, less empty space before each section starts. */
+@media (max-width: 599px) {
+  .section {
+    padding-top: 3.5rem;
+  }
+
+  .section--compact {
+    padding-top: 3rem;
+  }
+}
+
 .section--border {
   border-top: 2px solid var(--fp-border);
 }
