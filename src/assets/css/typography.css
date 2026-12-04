@@ -168,3 +168,30 @@ mark {
 .wf-active body {
   font-family: "Cabinet Grotesk", "xanti-typewriter-variable", sans-serif;
 }
+
+/* Display serif for the decorative background letters.
+   Subset to capitals, digits and the ampersand. Licence: fonts/OFL-Bodoni-Moda.txt */
+@font-face {
+  font-family: "Bodoni Moda Display";
+  src: url("../fonts/bodoni-moda-display.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bodoni Moda Display";
+  src: url("../fonts/bodoni-moda-display-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Handwriting for the pen notes. Licence: fonts/OFL-Caveat.txt */
+@font-face {
+  font-family: "Caveat";
+  src: url("../fonts/caveat-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}

@@ -1,0 +1,246 @@
+/* ————————————————————————————————
+   Home page hero: name, thesis, pen stroke, and the form field exhibit.
+   ———————————————————————————————— */
+
+/* The name stays the page's h1; the thesis is the large line. */
+.hero__name {
+  font-family: "xanti-typewriter-variable", monospace;
+  font-variation-settings: normal;
+  font-size: var(--fp-text-lg);
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+  color: var(--fp-text-muted);
+  margin-bottom: var(--fp-space-sm);
+}
+
+.hero__thesis {
+  max-width: none;
+  hyphens: manual;
+  margin-bottom: var(--fp-space-sm);
+  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
+  font-size: var(--fp-text-hero);
+  font-weight: normal;
+  font-variation-settings:
+    "wght" 900,
+    "wdth" 80,
+    "YTLC" 500,
+    "YTAS" 680,
+    "YTDE" 190,
+    "YTUC" 720,
+    "opsz" 48,
+    "GRAD" var(--fp-text-GRAD);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.hero__thesis span {
+  display: block;
+}
+
+.hero__thesis-turn {
+  position: relative;
+  width: fit-content;
+  margin-top: 0.12em;
+}
+
+.pen-stroke {
+  position: absolute;
+  left: -3%;
+  top: 88%;
+  width: 112%;
+  height: 0.5em;
+  overflow: visible;
+  color: var(--fp-pen);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pen-stroke path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: pen-draw 0.6s 1.1s ease-out forwards;
+  }
+}
+
+@keyframes pen-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ——— The form field that comes apart ——— */
+.field-exhibit {
+  margin-top: 3.5rem;
+}
+
+.field-exhibit__caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.field-exhibit__caption p,
+.field-exhibit__toggle {
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: var(--fp-text-sm);
+  letter-spacing: 0.04em;
+}
+
+.field-exhibit__caption p {
+  color: var(--fp-text-muted);
+}
+
+.field-exhibit__toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fp-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.field-exhibit__toggle:hover {
+  color: var(--fp-text);
+}
+
+.field-exhibit__bench {
+  padding: 2rem;
+  background: var(--fp-bg-surface);
+  border: 1px solid var(--fp-border);
+  border-radius: var(--fp-radius);
+}
+
+.field-exhibit__stage {
+  display: grid;
+  row-gap: 0.45rem;
+  transition: row-gap 0.35s ease;
+}
+
+.field-exhibit__part {
+  position: relative;
+}
+
+.field-exhibit__part label {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.field-exhibit__part input {
+  display: block;
+  width: 100%;
+  max-width: 23rem;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--fp-text);
+  background: var(--fp-bg);
+  border: 1.5px solid var(--fp-text);
+  border-radius: var(--fp-radius);
+}
+
+.field-exhibit__part input:focus-visible {
+  outline: 3px solid var(--fp-accent);
+  outline-offset: 3px;
+}
+
+.field-exhibit__ring {
+  height: 0;
+  max-width: 23rem;
+  opacity: 0;
+  border-radius: 11px;
+  outline: 3px solid var(--fp-accent);
+  outline-offset: -3px;
+  transition: height 0.35s ease, opacity 0.35s ease;
+}
+
+.field-exhibit__hint {
+  max-width: 23rem;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--fp-text-muted);
+}
+
+.field-exhibit__send {
+  margin-top: 0.35rem;
+  padding: 0.6rem 1.1rem;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--fp-bg);
+  background: var(--fp-text);
+  border: 0;
+  border-radius: var(--fp-radius);
+  cursor: pointer;
+}
+
+.field-exhibit__why {
+  max-width: none;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  hyphens: manual;
+  font: 600 1.4rem/1.1 "Caveat", "Bradley Hand", cursive;
+  letter-spacing: 0;
+  color: var(--fp-pen);
+  transition: opacity 0.35s ease, max-height 0.35s ease;
+}
+
+[data-apart="true"] .field-exhibit__stage {
+  row-gap: 1.5rem;
+}
+
+[data-apart="true"] .field-exhibit__ring {
+  height: 3.1rem;
+  opacity: 1;
+}
+
+[data-apart="true"] .field-exhibit__why {
+  max-height: 4rem;
+  margin-top: 0.3rem;
+  opacity: 1;
+}
+
+.field-exhibit__note {
+  margin-top: 0.75rem;
+  font-size: 0.9rem;
+  color: var(--fp-text-muted);
+}
+
+/* With room at the side, the handwriting moves to the right margin. */
+@media (min-width: 1240px) {
+  .field-exhibit__why,
+  [data-apart="true"] .field-exhibit__why {
+    position: absolute;
+    left: calc(100% + 4.75rem);
+    top: 50%;
+    width: 13.5rem;
+    max-height: none;
+    margin: 0;
+    overflow: visible;
+    transform: translateY(-50%) rotate(-1.5deg);
+  }
+
+  .field-exhibit__why::before {
+    content: "";
+    position: absolute;
+    right: calc(100% + 0.6rem);
+    top: 50%;
+    width: 2.6rem;
+    border-top: 1.5px solid var(--fp-pen);
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field-exhibit__stage,
+  .field-exhibit__ring,
+  .field-exhibit__why {
+    transition: none;
+  }
+}

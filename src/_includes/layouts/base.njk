@@ -10,8 +10,8 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@400,500,700,800,900&display=swap">
   <link rel="stylesheet" href="/assets/css/main.css">
 
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-  <link rel="icon" sizes="any" href="/favicon.ico">
 </head>
 <body>
   <div class="page">
@@ -19,12 +19,21 @@
 
     {% include "partials/header.njk" %}
 
-    <main id="main" class="page__main">
+    {#- Hero effect: see the notes at the top of assets/css/effects.css -#}
+    {%- set heroKind = hero or "letter" %}
+    {%- set heroEdge = heroSide or (title | autoSide) %}
+    {%- set heroInitial = (heroLetter or title) | initial %}
+    <main id="main" class="page__main" data-hero="{{ heroKind }}" data-hero-side="{{ heroEdge }}"{% if heroOver %} style="--fp-hero-over: {{ heroOver }}"{% endif %}>
+      {%- if heroKind == "letter" and heroInitial %}
+      <div class="hero-letter" aria-hidden="true"><span class="backdrop-letter">{{ heroInitial }}</span></div>
+      {%- endif %}
       {{ content | safe }}
     </main>
 
     {% include "partials/footer.njk" %}
   </div>
+
+  {% include "partials/views-dock.njk" %}
 
   <script type="module" src="/assets/ts/main.ts"></script>
 </body>

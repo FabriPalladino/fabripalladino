@@ -241,30 +241,6 @@
 }
 
 /* ————————————————————————————————
-   Stream list
-   ———————————————————————————————— */
-.stream-list {
-  display: grid;
-  gap: var(--fp-space-md);
-  margin: 0;
-}
-
-.stream-list__item {
-  margin: 0;
-}
-
-.stream-list__name {
-  font-size: var(--fp-text-lg);
-  margin: 0 0 var(--fp-space-xs) 0;
-}
-
-.stream-list__desc {
-  margin: 0;
-  color: var(--fp-text-muted);
-  font-size: var(--fp-text-sm);
-}
-
-/* ————————————————————————————————
    About page portrait
    ———————————————————————————————— */
 .about__portrait {
@@ -464,70 +440,6 @@
 }
 
 /* ————————————————————————————————
-   Timeline (About / Resume)
-   ———————————————————————————————— */
-.timeline__item {
-  padding-left: var(--fp-space-md);
-  border-left: 2px solid var(--fp-border);
-  padding-bottom: var(--fp-space-md);
-  position: relative;
-}
-
-.timeline__item::before {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: 6px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--fp-accent);
-}
-
-.timeline__item:last-child {
-  padding-bottom: 0;
-}
-
-.timeline__date {
-  font-size: var(--fp-text-sm);
-  color: var(--fp-text-muted);
-}
-
-.timeline__role {
-  font-size: var(--fp-text-lg);
-  margin: var(--fp-space-xs) 0;
-}
-
-.timeline__company {
-  font-variation-settings: "wght" 600;
-  color: var(--fp-accent);
-}
-
-.timeline__description {
-  color: var(--fp-text-muted);
-  margin-top: var(--fp-space-xs);
-}
-
-/* ————————————————————————————————
-   Skills list
-   ———————————————————————————————— */
-.skills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--fp-space-xs);
-}
-
-.skills__tag {
-  display: inline-block;
-  padding: 0.25em 0.75em;
-  background: var(--fp-bg-surface);
-  border: 1px solid var(--fp-border);
-  border-radius: 2em;
-  font-size: var(--fp-text-sm);
-  color: var(--fp-text-muted);
-}
-
-/* ————————————————————————————————
    CTA Link
    ———————————————————————————————— */
 .cta-link {
@@ -575,7 +487,7 @@
     padding-block: 1rem;
   }
 
-  .timeline__item {
+  .job {
     break-inside: avoid;
   }
 }

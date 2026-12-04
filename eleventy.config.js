@@ -37,6 +37,28 @@ export default function (eleventyConfig) {
     });
   });
 
+  // Background letters: the first letter or digit of a text, as a capital
+  const initial = (text) => {
+    const match = String(text ?? "").match(/[\p{L}\p{N}]/u);
+    return match ? match[0].toUpperCase() : "";
+  };
+  eleventyConfig.addFilter("initial", initial);
+
+  // Picks "left" or "right" from a title, so pages differ but stay stable
+  eleventyConfig.addFilter("autoSide", (text) => {
+    let sum = 0;
+    for (const char of String(text ?? "")) sum += char.codePointAt(0);
+    return sum % 2 ? "left" : "right";
+  });
+
+  // {% backdrop "Heading" %}: a giant initial behind a section
+  eleventyConfig.addShortcode("backdrop", (text) => {
+    const letter = initial(text);
+    return letter
+      ? `<div class="section__backdrop" aria-hidden="true"><span class="backdrop-letter">${letter}</span></div>`
+      : "";
+  });
+
   // Year shortcode
   eleventyConfig.addShortcode("year", () => `${new Date().getFullYear()}`);
 

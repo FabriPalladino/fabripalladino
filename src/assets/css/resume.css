@@ -1,0 +1,171 @@
+/* ————————————————————————————————
+   Resume: jobs, skills on scraps of paper, lists of facts.
+   ———————————————————————————————— */
+
+.small-type {
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: var(--fp-text-sm);
+  letter-spacing: 0.04em;
+  color: var(--fp-text-muted);
+}
+
+/* ——— Jobs ——— */
+.jobs {
+  margin-top: var(--fp-space-md);
+}
+
+.job {
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--fp-border);
+}
+
+.job:first-child {
+  padding-top: 0;
+}
+
+.job__role {
+  font-size: clamp(1.35rem, 1.15rem + 0.6vw, 1.7rem);
+  line-height: 1.15;
+}
+
+.job__org {
+  display: block;
+  margin-top: 0.3rem;
+  font-weight: 500;
+  font-size: 0.8em;
+  letter-spacing: -0.01em;
+  color: var(--fp-accent);
+}
+
+.job .small-type {
+  margin-top: 0.4rem;
+}
+
+.job__points {
+  margin-top: 0.9rem;
+}
+
+.job__points li {
+  position: relative;
+  padding-left: 1.5rem;
+  color: var(--fp-text-muted);
+}
+
+.job__points li + li {
+  margin-top: 0.4rem;
+}
+
+.job__points li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+}
+
+/* ——— Skills ———
+   Scraps of paper stuck to the wall: square, a little crooked, lifted at
+   the bottom edge. Paper stays paper in dark mode, so its ink is fixed. */
+.skill-sets {
+  margin-top: var(--fp-space-md);
+}
+
+.skill-set + .skill-set {
+  margin-top: 1.75rem;
+}
+
+.skill-set dt {
+  font-weight: 700;
+  font-size: clamp(1.2rem, 1.05rem + 0.4vw, 1.4rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.scraps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem 0.6rem;
+  margin-top: 0.9rem;
+  padding-left: 0.2rem;
+}
+
+.scraps li {
+  --fp-tilt: -1.2deg;
+  --fp-scrap: #fffdf6;
+  padding: 0.4rem 0.75rem 0.3rem;
+  background: var(--fp-scrap);
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
+  letter-spacing: 0.02em;
+  color: #1a1a1a;
+  rotate: var(--fp-tilt);
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.1),
+    0 6px 8px -6px rgb(0 0 0 / 0.35);
+  transition:
+    rotate 0.25s ease,
+    translate 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.scraps li:nth-child(3n + 2) {
+  --fp-tilt: 0.9deg;
+  --fp-scrap: #fff6b8;
+}
+
+.scraps li:nth-child(4n + 3) {
+  --fp-tilt: -0.4deg;
+}
+
+.scraps li:nth-child(5n + 4) {
+  --fp-tilt: 1.2deg;
+  --fp-scrap: #f6f1e4;
+}
+
+.scraps li:nth-child(7n + 1) {
+  --fp-tilt: -1.4deg;
+}
+
+.skill-set:nth-child(2n) .scraps li:nth-child(3n + 1) {
+  --fp-scrap: #fff6b8;
+}
+
+.scraps li:hover {
+  rotate: 0deg;
+  translate: 0 -2px;
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.1),
+    0 10px 12px -8px rgb(0 0 0 / 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scraps li {
+    transition: none;
+  }
+}
+
+/* ——— Facts: education, certifications, languages ——— */
+.facts {
+  margin-top: var(--fp-space-md);
+}
+
+.facts > li + li {
+  margin-top: 1.5rem;
+}
+
+.facts strong {
+  display: block;
+  font-weight: 700;
+  font-size: clamp(1.15rem, 1rem + 0.35vw, 1.35rem);
+  line-height: 1.25;
+}
+
+.facts p {
+  margin-top: 0.25rem;
+}
+
+@media print {
+  .scraps li {
+    rotate: none;
+    box-shadow: none;
+    border: 1px solid #999;
+  }
+}
