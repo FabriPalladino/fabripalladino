@@ -2,6 +2,9 @@
 layout: layouts/page.njk
 title: "Resume"
 description: "Resume of Fabrizio Palladino — Senior Frontend Developer"
+hero: grid
+heroSide: right
+heroOver: 6rem
 ---
 <section class="hero">
   <h1 data-reveal>Fabrizio Palladino</h1>
@@ -9,6 +12,7 @@ description: "Resume of Fabrizio Palladino — Senior Frontend Developer"
 </section>
 
 <section class="section section--border">
+  {% backdrop "Profile" %}
   <h2 data-reveal>Profile</h2>
   <p style="margin-top: var(--fp-space-sm);" data-reveal>
     Senior frontend developer with ten years of freelance work in Brussels, most of it for EU institutions.
@@ -24,168 +28,190 @@ description: "Resume of Fabrizio Palladino — Senior Frontend Developer"
 </section>
 
 <section class="section section--border">
+  {% backdrop "Experience" %}
   <h2 data-reveal>Experience</h2>
-  <div style="margin-top: var(--fp-space-md);">
-    <div class="timeline__item" data-reveal>
-      <span class="timeline__date">Jan 2025 — Present</span>
-      <h3 class="timeline__role">Senior Frontend Developer · Design System Lead — <span class="timeline__company">Council of the European Union</span></h3>
-      <p class="timeline__description">Brussels, Belgium · Freelance through Ryoma, placed via NTT Data (2020–2023) and Netcompany (2023–present)</p>
-      <ul style="margin-top: var(--fp-space-xs); padding-left: var(--fp-space-md); list-style: disc;">
-        <li>Introduced a component-based approach to design and development, with guidelines adopted by the design team</li>
-        <li>Built the Council’s design system from scratch: reusable web components distributed through npm and adopted by the Council’s website and two third-party projects</li>
-        <li>Own the component architecture, packaging, versioning and adoption across consuming teams</li>
-        <li>Advise on UX decisions, and maintain and refactor the frontend architecture of the Council’s website</li>
-        <li>Improve accessibility of the Council’s public website against WCAG requirements</li>
-      </ul>
-    </div>
-    <div class="timeline__item" data-reveal>
-      <span class="timeline__date">Aug 2022 — Dec 2024</span>
-      <h3 class="timeline__role">Senior Frontend Developer — <span class="timeline__company">Council of the European Union</span></h3>
-      <p class="timeline__description">Brussels, Belgium</p>
-      <ul style="margin-top: var(--fp-space-xs); padding-left: var(--fp-space-md); list-style: disc;">
-        <li>Developed the Council’s website in TypeScript, Web Components, HTML and CSS/SASS, including responsive layouts</li>
-        <li>Integrated REST APIs, handled frontend state, and wrote unit and integration tests</li>
-        <li>Worked in a Scrum team with Git and CI/CD pipelines</li>
-      </ul>
-    </div>
-    <div class="timeline__item" data-reveal>
-      <span class="timeline__date">Jun 2020 — Jul 2022</span>
-      <h3 class="timeline__role">UX Engineer — <span class="timeline__company">Council of the European Union</span></h3>
-      <p class="timeline__description">Brussels, Belgium</p>
-      <ul style="margin-top: var(--fp-space-xs); padding-left: var(--fp-space-md); list-style: disc;">
-        <li>Worked between design and frontend on the Council’s website: low- and high-fidelity wireframes and HTML prototypes</li>
-        <li>Analysed and improved accessibility; produced HTML/CSS and integrated it into the CMS</li>
-      </ul>
-    </div>
-    <div class="timeline__item" data-reveal>
-      <span class="timeline__date">Mar 2019 — Jun 2020</span>
-      <h3 class="timeline__role">UX Engineer / Frontend Developer — <span class="timeline__company">Ryoma</span></h3>
-      <p class="timeline__description">Brussels, Belgium</p>
-      <ul style="margin-top: var(--fp-space-xs); padding-left: var(--fp-space-md); list-style: disc;">
-        <li>Delivered several web projects on tight deadlines, preparing timelines and estimating time and cost to finish on time and on budget</li>
-        <li>Produced low- and high-fidelity wireframes and HTML prototypes; HTML/CSS production and CMS integration</li>
-        <li>Assigned work to other designers and reviewed its quality</li>
-      </ul>
-    </div>
-    <div class="timeline__item" data-reveal>
-      <span class="timeline__date">Nov 2017 — Mar 2019</span>
-      <h3 class="timeline__role">Frontend Developer — <span class="timeline__company">ENGIE Electrabel</span></h3>
-      <p class="timeline__description">Brussels, Belgium</p>
-      <ul style="margin-top: var(--fp-space-xs); padding-left: var(--fp-space-md); list-style: disc;">
-        <li>Developed components for the public and the private sections of the website in HTML, CSS, JavaScript and Vue.js</li>
-      </ul>
-    </div>
-    <div class="timeline__item" data-reveal>
-      <span class="timeline__date">Sep 2016 — Jul 2017</span>
-      <h3 class="timeline__role">Frontend Developer Consultant — <span class="timeline__company">European Commission</span></h3>
-      <p class="timeline__description">Brussels, Belgium</p>
-      <ul style="margin-top: var(--fp-space-xs); padding-left: var(--fp-space-md); list-style: disc;">
-        <li>Turned UI design concepts into functional, scalable CSS and frontend UI</li>
-      </ul>
-    </div>
-    <div class="timeline__item" data-reveal>
-      <span class="timeline__date">2014 — 2016</span>
-      <h3 class="timeline__role">Earlier experience</h3>
-      <p class="timeline__description">Italy</p>
-      <ul style="margin-top: var(--fp-space-xs); padding-left: var(--fp-space-md); list-style: disc;">
-        <li><strong>Eurobet Italia</strong>, UX Designer / Frontend Developer (2014–2015): design specs, wireframes and prototypes developed into HTML/CSS pages; design variants for A/B and multivariate tests</li>
-        <li><strong>Purple Network</strong> and <strong>Wispel</strong>, Remote Frontend Developer (2016): HTML, CSS and JavaScript pages built from design files</li>
-      </ul>
-    </div>
-  </div>
+  <ol class="jobs">
+      <li class="job" data-reveal>
+        <h3 class="job__role">Senior Frontend Developer · Design System Lead <span class="job__org">Council of the European Union</span></h3>
+        <p class="small-type">Jan 2025 – Present · Brussels, Belgium</p>
+        <p class="small-type">Freelance through Ryoma, placed via NTT Data (2020–2023) and Netcompany (2023–present)</p>
+        <ul class="job__points">
+          <li>Introduced a component-based approach to design and development, with guidelines adopted by the design team</li>
+          <li>Built the Council’s design system from scratch: reusable web components distributed through npm and adopted by the Council’s website and two third-party projects</li>
+          <li>Own the component architecture, packaging, versioning and adoption across consuming teams</li>
+          <li>Advise on UX decisions, and maintain and refactor the frontend architecture of the Council’s website</li>
+          <li>Improve accessibility of the Council’s public website against WCAG requirements</li>
+        </ul>
+      </li>
+      <li class="job" data-reveal>
+        <h3 class="job__role">Senior Frontend Developer <span class="job__org">Council of the European Union</span></h3>
+        <p class="small-type">Aug 2022 – Dec 2024 · Brussels, Belgium</p>
+        <ul class="job__points">
+          <li>Developed the Council’s website in TypeScript, Web Components, HTML and CSS/SASS, including responsive layouts</li>
+          <li>Integrated REST APIs, handled frontend state, and wrote unit and integration tests</li>
+          <li>Worked in a Scrum team with Git and CI/CD pipelines</li>
+        </ul>
+      </li>
+      <li class="job" data-reveal>
+        <h3 class="job__role">UX Engineer <span class="job__org">Council of the European Union</span></h3>
+        <p class="small-type">Jun 2020 – Jul 2022 · Brussels, Belgium</p>
+        <ul class="job__points">
+          <li>Worked between design and frontend on the Council’s website: low- and high-fidelity wireframes and HTML prototypes</li>
+          <li>Analysed and improved accessibility; produced HTML/CSS and integrated it into the CMS</li>
+        </ul>
+      </li>
+      <li class="job" data-reveal>
+        <h3 class="job__role">UX Engineer / Frontend Developer <span class="job__org">Ryoma</span></h3>
+        <p class="small-type">Mar 2019 – Jun 2020 · Brussels, Belgium</p>
+        <ul class="job__points">
+          <li>Delivered several web projects on tight deadlines, preparing timelines and estimating time and cost to finish on time and on budget</li>
+          <li>Produced low- and high-fidelity wireframes and HTML prototypes; HTML/CSS production and CMS integration</li>
+          <li>Assigned work to other designers and reviewed its quality</li>
+        </ul>
+      </li>
+      <li class="job" data-reveal>
+        <h3 class="job__role">Frontend Developer <span class="job__org">ENGIE Electrabel</span></h3>
+        <p class="small-type">Nov 2017 – Mar 2019 · Brussels, Belgium</p>
+        <ul class="job__points">
+          <li>Developed components for the public and the private sections of the website in HTML, CSS, JavaScript and Vue.js</li>
+        </ul>
+      </li>
+      <li class="job" data-reveal>
+        <h3 class="job__role">Frontend Developer Consultant <span class="job__org">European Commission</span></h3>
+        <p class="small-type">Sep 2016 – Jul 2017 · Brussels, Belgium</p>
+        <ul class="job__points">
+          <li>Turned UI design concepts into functional, scalable CSS and frontend UI</li>
+        </ul>
+      </li>
+      <li class="job" data-reveal>
+        <h3 class="job__role">Earlier experience</h3>
+        <p class="small-type">2014 – 2016 · Italy</p>
+        <ul class="job__points">
+          <li><strong>Eurobet Italia</strong>, UX Designer / Frontend Developer (2014–2015): design specs, wireframes and prototypes developed into HTML/CSS pages; design variants for A/B and multivariate tests</li>
+          <li><strong>Purple Network</strong> and <strong>Wispel</strong>, Remote Frontend Developer (2016): HTML, CSS and JavaScript pages built from design files</li>
+        </ul>
+      </li>
+  </ol>
 </section>
 
 <section class="section section--border">
+  {% backdrop "Skills" %}
   <h2 data-reveal>Skills</h2>
-  <div class="grid" style="margin-top: var(--fp-space-md);">
-    <div data-reveal>
-      <h3>Frontend</h3>
-      <div class="skills" style="margin-top: var(--fp-space-xs);">
-        <span class="skills__tag">TypeScript</span>
-        <span class="skills__tag">JavaScript</span>
-        <span class="skills__tag">Web Components</span>
-        <span class="skills__tag">HTML</span>
-        <span class="skills__tag">CSS / SASS</span>
-        <span class="skills__tag">Responsive layouts</span>
-        <span class="skills__tag">REST API integration</span>
-        <span class="skills__tag">Frontend state</span>
-      </div>
+  <dl class="skill-sets">
+    <div class="skill-set" data-reveal>
+      <dt>Frontend</dt>
+      <dd>
+        <ul class="scraps">
+          <li>TypeScript</li>
+          <li>JavaScript</li>
+          <li>Web Components</li>
+          <li>HTML</li>
+          <li>CSS / SASS</li>
+          <li>Responsive layouts</li>
+          <li>REST API integration</li>
+          <li>Frontend state</li>
+        </ul>
+      </dd>
     </div>
-    <div data-reveal>
-      <h3>Architecture</h3>
-      <div class="skills" style="margin-top: var(--fp-space-xs);">
-        <span class="skills__tag">Component architecture</span>
-        <span class="skills__tag">Refactoring existing codebases</span>
-        <span class="skills__tag">Packaging &amp; versioning (npm)</span>
-      </div>
+    <div class="skill-set" data-reveal>
+      <dt>Architecture</dt>
+      <dd>
+        <ul class="scraps">
+          <li>Component architecture</li>
+          <li>Refactoring existing codebases</li>
+          <li>Packaging &amp; versioning (npm)</li>
+        </ul>
+      </dd>
     </div>
-    <div data-reveal>
-      <h3>Design Systems</h3>
-      <div class="skills" style="margin-top: var(--fp-space-xs);">
-        <span class="skills__tag">Component libraries</span>
-        <span class="skills__tag">Storybook</span>
-        <span class="skills__tag">Design-to-code guidelines</span>
-        <span class="skills__tag">Adoption across teams</span>
-      </div>
+    <div class="skill-set" data-reveal>
+      <dt>Design systems</dt>
+      <dd>
+        <ul class="scraps">
+          <li>Component libraries</li>
+          <li>Storybook</li>
+          <li>Design-to-code guidelines</li>
+          <li>Adoption across teams</li>
+        </ul>
+      </dd>
     </div>
-    <div data-reveal>
-      <h3>UX &amp; Accessibility</h3>
-      <div class="skills" style="margin-top: var(--fp-space-xs);">
-        <span class="skills__tag">UX advice</span>
-        <span class="skills__tag">Wireframes</span>
-        <span class="skills__tag">HTML prototypes</span>
-        <span class="skills__tag">Accessibility (WCAG)</span>
-      </div>
+    <div class="skill-set" data-reveal>
+      <dt>UX &amp; accessibility</dt>
+      <dd>
+        <ul class="scraps">
+          <li>UX advice</li>
+          <li>Wireframes</li>
+          <li>HTML prototypes</li>
+          <li>Accessibility (WCAG)</li>
+        </ul>
+      </dd>
     </div>
-    <div data-reveal>
-      <h3>Ways of Working</h3>
-      <div class="skills" style="margin-top: var(--fp-space-xs);">
-        <span class="skills__tag">Unit &amp; integration testing</span>
-        <span class="skills__tag">Git</span>
-        <span class="skills__tag">CI/CD</span>
-        <span class="skills__tag">Scrum</span>
-      </div>
+    <div class="skill-set" data-reveal>
+      <dt>Ways of working</dt>
+      <dd>
+        <ul class="scraps">
+          <li>Unit &amp; integration testing</li>
+          <li>Git</li>
+          <li>CI/CD</li>
+          <li>Scrum</li>
+        </ul>
+      </dd>
     </div>
-    <div data-reveal>
-      <h3>AI-assisted</h3>
-      <div class="skills" style="margin-top: var(--fp-space-xs);">
-        <span class="skills__tag">Agentic development</span>
-        <span class="skills__tag">Planning, implementing and reviewing code with AI coding agents</span>
-      </div>
+    <div class="skill-set" data-reveal>
+      <dt>AI-assisted</dt>
+      <dd>
+        <ul class="scraps">
+          <li>Agentic development</li>
+          <li>Planning, implementing and reviewing code with AI coding agents</li>
+        </ul>
+      </dd>
     </div>
-  </div>
+  </dl>
 </section>
 
 <section class="section section--border">
-  <div class="grid">
-    <div data-reveal>
-      <h2>Education</h2>
-      <div style="margin-top: var(--fp-space-sm);">
-        <p><strong>Master’s degree (MSc, Laurea Magistrale), Information and Multimedia Systems</strong></p>
-        <p class="timeline__date">University of Rome Tor Vergata · 2009 — 2011</p>
-        <p>Digital communication, economics and management of publishing businesses, behavioural science.</p>
-      </div>
-      <div style="margin-top: var(--fp-space-sm);">
-        <p><strong>Professional master, Web Design</strong></p>
-        <p class="timeline__date">Istituto Europeo di Design (IED) · 2012</p>
-      </div>
-      <div style="margin-top: var(--fp-space-sm);">
-        <p><strong>Professional master, Web Development</strong></p>
-        <p class="timeline__date">Lab for Training · 2015 — 2016</p>
-      </div>
-    </div>
-    <div data-reveal>
-      <h2>Certifications</h2>
-      <div style="margin-top: var(--fp-space-sm);">
-        <p><strong>Agentic AI Engineering Bootcamp &amp; Certification</strong></p>
-        <p class="timeline__date">Maven · 2026</p>
-      </div>
-      <h2 style="margin-top: var(--fp-space-md);">Languages</h2>
-      <div style="margin-top: var(--fp-space-sm);">
-        <p><strong>Italian</strong> — Native</p>
-        <p><strong>English</strong> — Full professional proficiency</p>
-        <p><strong>French</strong> — B2</p>
-      </div>
-    </div>
-  </div>
+  {% backdrop "Education" %}
+  <h2 data-reveal>Education</h2>
+  <ul class="facts" data-reveal>
+    <li>
+      <strong>Master’s degree (MSc, Laurea Magistrale), Information and Multimedia Systems</strong>
+      <p class="small-type">University of Rome Tor Vergata · 2009 – 2011</p>
+      <p>Digital communication, economics and management of publishing businesses, behavioural science.</p>
+    </li>
+    <li>
+      <strong>Professional master, Web Design</strong>
+      <p class="small-type">Istituto Europeo di Design (IED) · 2012</p>
+    </li>
+    <li>
+      <strong>Professional master, Web Development</strong>
+      <p class="small-type">Lab for Training · 2015 – 2016</p>
+    </li>
+  </ul>
+</section>
+
+<section class="section section--border section--compact">
+  <h2 data-reveal>Certifications</h2>
+  <ul class="facts" data-reveal>
+    <li>
+      <strong>Agentic AI Engineering Bootcamp &amp; Certification</strong>
+      <p class="small-type">Maven · 2026</p>
+    </li>
+  </ul>
+</section>
+
+<section class="section section--border section--compact">
+  <h2 data-reveal>Languages</h2>
+  <ul class="facts" data-reveal>
+    <li>
+      <strong>Italian</strong>
+      <p class="small-type">Native</p>
+    </li>
+    <li>
+      <strong>English</strong>
+      <p class="small-type">Full professional proficiency</p>
+    </li>
+    <li>
+      <strong>French</strong>
+      <p class="small-type">B2</p>
+    </li>
+  </ul>
 </section>

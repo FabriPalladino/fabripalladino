@@ -2,26 +2,25 @@
 layout: layouts/base.njk
 title: ""
 description: "Fabrizio Palladino — Senior Frontend Developer"
+hero: grid
+heroSide: right
+heroOver: 10rem
 ---
-<section class="hero hero--backdrop">
-  <div class="hero__backdrop" aria-hidden="true">
-    <span class="backdrop-letter backdrop-letter--first">F</span>
-    <span class="backdrop-letter backdrop-letter--second">P</span>
-  </div>
+<section class="hero">
   <div class="container">
-    <h1 class="hero__title" data-reveal>Fabrizio Palladino</h1>
-    <p class="hero__subtitle" data-reveal data-reveal-delay="1">Senior frontend developer, working between interfaces and the people who use them.</p>
-    <p class="hero__intro" data-reveal data-reveal-delay="2">
+    <h1 class="hero__name" data-reveal>Fabrizio Palladino</h1>
+    <p class="hero__thesis" data-reveal data-reveal-delay="1"><span>Frameworks change every year.</span> <span class="hero__thesis-turn">People don’t.<svg class="pen-stroke" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" vector-effect="non-scaling-stroke"><path pathLength="1" d="M4 20 C 110 8, 260 6, 396 12 C 300 14, 190 18, 120 26"/></svg></span></p>
+    <p class="hero__subtitle" data-reveal data-reveal-delay="2">Senior frontend developer, working between interfaces and the people who use them.</p>
+    <p class="hero__intro" data-reveal data-reveal-delay="3">
       I work across UX, frontend architecture and design systems.
       Freelance in Brussels since 2016, mostly for EU institutions: at the Council of the European Union I cover the frontend end to end, and built its design system from scratch.
     </p>
+    {% include "partials/field-exhibit.njk" %}
   </div>
 </section>
 
-<section class="section section--border section--backdrop">
-  <div class="section__backdrop" aria-hidden="true">
-    <span class="backdrop-letter backdrop-letter--end">A</span>
-  </div>
+<section class="section section--border">
+  {% backdrop "About Me" %}
   <div class="container">
     <div data-reveal>
       <h2>About Me</h2>
@@ -36,10 +35,35 @@ description: "Fabrizio Palladino — Senior Frontend Developer"
   </div>
 </section>
 
-<section class="section section--border section--backdrop">
-  <div class="section__backdrop" aria-hidden="true">
-    <span class="backdrop-letter backdrop-letter--start">W</span>
+<section class="section section--border">
+  {% backdrop "Where I help" %}
+  <div class="container">
+    <h2 data-reveal>Where I help</h2>
+    <div class="help-grid" data-reveal>
+      <dl class="help-grid__list">
+        <div class="help-grid__item">
+          <dt>You need a design system</dt>
+          <dd>From the first component guidelines to a versioned npm package other teams can adopt.</dd>
+        </div>
+        <div class="help-grid__item">
+          <dt>Your frontend has grown hard to change</dt>
+          <dd>Refactoring an existing codebase in place, without a risky rewrite.</dd>
+        </div>
+        <div class="help-grid__item">
+          <dt>You have an accessibility deadline</dt>
+          <dd>Audit against WCAG, fix in the markup, and keep it fixed in the components.</dd>
+        </div>
+        <div class="help-grid__item">
+          <dt>Your team wants to work with coding agents</dt>
+          <dd>Setting up AI-assisted development so it speeds up the work instead of adding review debt.</dd>
+        </div>
+      </dl>
+    </div>
   </div>
+</section>
+
+<section class="section section--border">
+  {% backdrop "What's usually on my mind" %}
   <div class="container">
     <h2 data-reveal>What's usually on my mind</h2>
     <dl class="stream-list" data-reveal style="margin-top: var(--fp-space-md);">
@@ -74,10 +98,8 @@ description: "Fabrizio Palladino — Senior Frontend Developer"
   </div>
 </section>
 
-<section class="section section--border section--backdrop">
-  <div class="section__backdrop" aria-hidden="true">
-    <span class="backdrop-letter backdrop-letter--end">L</span>
-  </div>
+<section class="section section--border">
+  {% backdrop "Latest Posts" %}
   <div class="container">
     <h2 data-reveal>Latest Posts</h2>
     <div style="margin-top: var(--fp-space-md);">

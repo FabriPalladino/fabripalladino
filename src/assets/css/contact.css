@@ -1,0 +1,261 @@
+/* ————————————————————————————————
+   Contact: a rubber stamp for when, a business card for how.
+   ———————————————————————————————— */
+
+/* A pen stroke under a whole heading. The stroke itself is in exhibit.css. */
+.pen-mark {
+  position: relative;
+  display: inline-block;
+}
+
+/* ——— The stamp ——— */
+.stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  margin: 1.5rem 0 2.25rem 0.5rem;
+  padding: 0.7rem 1.4rem 0.6rem;
+  color: var(--fp-pen);
+  border: 3px solid currentColor;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 0 0 2px var(--fp-bg),
+    inset 0 0 0 3.5px currentColor;
+  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
+  font-variation-settings:
+    "wght" 900,
+    "wdth" 80;
+  text-transform: uppercase;
+  line-height: 1;
+  rotate: -5deg;
+  opacity: 0.88;
+  /* Uneven ink: a noise mask eats bits of the stamp, the way a real one never prints clean. */
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.75'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.stamp__top {
+  font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.5rem);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+}
+
+.stamp__date {
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  letter-spacing: 0.04em;
+}
+
+.typed {
+  max-width: 34rem;
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .stamp {
+    animation: stamp-thunk 0.35s 0.2s cubic-bezier(0.3, 1.6, 0.5, 1) both;
+    animation-timeline: view();
+    animation-range: entry 40% entry 90%;
+  }
+}
+
+@keyframes stamp-thunk {
+  from {
+    scale: 1.35;
+    opacity: 0;
+  }
+
+  to {
+    scale: 1;
+    opacity: 0.88;
+  }
+}
+
+/* ——— The business card: heavy stock, pinned slightly crooked ———
+   Paper stays paper in dark mode, so the card's colours are fixed. */
+.bizcard-wrap {
+  position: relative;
+  margin-top: var(--fp-space-md);
+  padding: 0.5rem 0.25rem 0;
+}
+
+.bizcard {
+  --fp-card-ink: #1a1a1a;
+  --fp-card-muted: #555555;
+  --fp-card-pen: #b3261e;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 31rem);
+  aspect-ratio: 1.75;
+  padding: clamp(1.25rem, 4vw, 2rem) clamp(1.25rem, 4vw, 2.25rem);
+  background: #fffefa;
+  color: var(--fp-card-ink);
+  rotate: -1.5deg;
+  box-shadow:
+    0 1px 1px rgb(0 0 0 / 0.12),
+    0 14px 20px -14px rgb(0 0 0 / 0.45),
+    inset 0 0 0 1px rgb(0 0 0 / 0.05);
+}
+
+/* The pin */
+.bizcard::before {
+  content: "";
+  position: absolute;
+  top: 0.7rem;
+  right: 0.9rem;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e06a5f, var(--fp-card-pen) 60%, #6e1712);
+  box-shadow: 1px 2px 2px rgb(0 0 0 / 0.3);
+}
+
+.bizcard__name {
+  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
+  font-variation-settings:
+    "wght" 900,
+    "wdth" 80;
+  font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.1rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.bizcard__role {
+  margin-top: 0.4rem;
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--fp-card-muted);
+}
+
+.bizcard__lines {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: auto;
+}
+
+.bizcard__lines a {
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: clamp(0.85rem, 0.75rem + 0.35vw, 1.05rem);
+  letter-spacing: 0.02em;
+  color: var(--fp-card-ink);
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.bizcard__lines a:hover {
+  color: #555577;
+  text-decoration: underline;
+}
+
+.bizcard__email {
+  position: relative;
+  width: fit-content;
+}
+
+.bizcard__email a {
+  font-weight: 700;
+}
+
+.bizcard__circle {
+  position: absolute;
+  left: -0.85rem;
+  top: -0.5rem;
+  width: calc(100% + 1.9rem);
+  height: calc(100% + 1rem);
+  max-width: none;
+  overflow: visible;
+  color: var(--fp-card-pen);
+  pointer-events: none;
+}
+
+.bizcard__foot {
+  margin-top: 0.9rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #e0e0e0;
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.85rem);
+  letter-spacing: 0.06em;
+  color: var(--fp-card-muted);
+}
+
+.bizcard__note {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1.25rem;
+  font: 600 1.45rem/1.15 "Caveat", "Bradley Hand", cursive;
+  color: var(--fp-pen);
+  rotate: 1.5deg;
+}
+
+.bizcard__note svg {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .bizcard__note {
+    position: absolute;
+    left: calc(min(100%, 31rem) + 1.5rem);
+    top: 40%;
+    margin: 0;
+    rotate: -4deg;
+    white-space: nowrap;
+  }
+
+  .bizcard__note svg {
+    display: block;
+    flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bizcard__circle path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: pen-draw 0.8s ease-out forwards;
+    animation-timeline: view();
+    animation-range: entry 60% cover 45%;
+  }
+}
+
+/* ——— Copy the address ——— */
+.copy-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.copy-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: var(--fp-text-sm);
+  letter-spacing: 0.04em;
+  color: var(--fp-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  cursor: pointer;
+}
+
+.copy-button:hover {
+  color: var(--fp-text);
+}
+
+.copy-status {
+  font: 600 1.4rem/1 "Caveat", "Bradley Hand", cursive;
+  color: var(--fp-pen);
+}
+
+/* Room for the stroke between the heading and the line under it. */
+.hero h1:has(.pen-mark) {
+  margin-bottom: 0.3em;
+}

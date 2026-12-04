@@ -2,6 +2,9 @@
 layout: layouts/page.njk
 title: "About"
 description: "About Fabrizio Palladino — Senior Frontend Developer"
+hero: letter
+heroSide: left
+heroOver: 7rem
 ---
 <section class="hero">
   <h1 data-reveal>About Me</h1>
@@ -11,9 +14,10 @@ description: "About Fabrizio Palladino — Senior Frontend Developer"
 </section>
 
 <section class="section section--border">
+  {% backdrop "Who I Am" %}
   <div data-reveal>
     <h2>Who I Am</h2>
-    <img src="/assets/images/avatar.png" alt="Illustrated portrait of Fabrizio Palladino" class="about__portrait">
+    <img src="/assets/images/portrait.jpg" alt="Fabrizio Palladino in profile, looking to the right" width="640" height="640" class="about__portrait">
     <p style="margin-top: var(--fp-space-sm);">
       I'm a senior frontend developer with ten years of freelance work in Brussels, most of it for EU institutions.
       Since 2020 I've worked at the Council of the European Union, where my role covers the frontend end to end: advising on UX, maintaining and refactoring the frontend architecture of the Council's website, and building the Council's design system from scratch, a library of web components distributed via npm and used by the Council's website and two third-party projects.
@@ -32,6 +36,7 @@ description: "About Fabrizio Palladino — Senior Frontend Developer"
 </section>
 
 <section class="section section--border">
+  {% backdrop "What I Work On" %}
   <div data-reveal>
     <h2>What I Work On</h2>
     <ul style="margin-top: var(--fp-space-sm); padding-left: var(--fp-space-md); list-style: disc;">

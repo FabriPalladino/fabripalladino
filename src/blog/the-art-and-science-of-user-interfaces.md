@@ -4,6 +4,8 @@ date: 2026-02-24
 description: "On the intersection of craft and empathy in front-end development — why frameworks change every year, but people don't."
 tags: ["css", "accessibility", "design"]
 layout: layouts/post.njk
+hero: grid
+heroSide: right
 ---
 
 Building user interfaces is equal parts art and science. It's the discipline of making complex systems feel effortless, of turning code into something people can touch, read, and navigate without thinking.

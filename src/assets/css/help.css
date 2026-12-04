@@ -1,0 +1,112 @@
+/* ————————————————————————————————
+   Where I help: a drafting grid. Hairlines like the section rules,
+   running past each other where they cross.
+   ———————————————————————————————— */
+.help-grid {
+  --fp-help-run: 1.25rem;
+  position: relative;
+  margin-top: calc(var(--fp-space-md) + var(--fp-help-run));
+}
+
+/* The outer frame: two pairs of lines, each longer than the box. */
+.help-grid::before,
+.help-grid::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+
+.help-grid::before {
+  inset: 0 calc(-1 * var(--fp-help-run));
+  border-block: 1px solid var(--fp-border);
+}
+
+.help-grid::after {
+  inset: calc(-1 * var(--fp-help-run)) 0;
+  border-inline: 1px solid var(--fp-border);
+}
+
+.help-grid__list {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 1fr;
+  counter-reset: help;
+}
+
+/* The cross in the middle. */
+.help-grid__list::before,
+.help-grid__list::after {
+  content: "";
+  position: absolute;
+}
+
+.help-grid__list::before {
+  left: 50%;
+  top: calc(-1 * var(--fp-help-run));
+  bottom: calc(-1 * var(--fp-help-run));
+  border-left: 1px solid var(--fp-border);
+}
+
+.help-grid__list::after {
+  top: 50%;
+  left: calc(-1 * var(--fp-help-run));
+  right: calc(-1 * var(--fp-help-run));
+  border-top: 1px solid var(--fp-border);
+}
+
+.help-grid__item {
+  position: relative;
+  padding: 1.75rem 1.6rem 2rem;
+  counter-increment: help;
+}
+
+.help-grid__item::before {
+  content: counter(help, decimal-leading-zero);
+  display: block;
+  margin-bottom: 1.1rem;
+  font-family: "xanti-typewriter-variable", monospace;
+  font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
+  letter-spacing: 0.08em;
+  color: var(--fp-text-muted);
+}
+
+.help-grid__item dt {
+  font-weight: 700;
+  font-size: clamp(1.3rem, 1.05rem + 0.6vw, 1.6rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.help-grid__item dd {
+  margin-top: 0.6rem;
+  font-size: clamp(0.98rem, 0.88rem + 0.25vw, 1.1rem);
+  line-height: 1.5;
+  color: var(--fp-text-muted);
+}
+
+@media (max-width: 640px) {
+  .help-grid__list {
+    grid-template-columns: 1fr;
+    grid-auto-rows: auto;
+  }
+
+  .help-grid__list::before,
+  .help-grid__list::after {
+    display: none;
+  }
+
+  .help-grid__item {
+    padding: 1.5rem 1.25rem 1.75rem;
+  }
+
+  .help-grid__item + .help-grid__item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: calc(-1 * var(--fp-help-run));
+    right: calc(-1 * var(--fp-help-run));
+    border-top: 1px solid var(--fp-border);
+  }
+}

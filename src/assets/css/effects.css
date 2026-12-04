@@ -1,0 +1,273 @@
+/* ————————————————————————————————
+   Page effects: hero options, background letters, section lines.
+   All of it is decoration, hidden from assistive technology and print.
+
+   How to use
+   - Hero: set in a page's or post's front matter.
+       hero: letter | grid     (default: letter)
+       heroSide: left | right  (default: picked from the title, so pages differ)
+       heroLetter: "X"         (default: first letter of the title)
+       heroOver: 8rem          (how far the line or grid runs into the next section)
+     "letter" draws one giant capital and a vertical line on heroSide.
+     "grid" draws squared paper beside the column on heroSide, in place of the line.
+   - Section letter: put {% backdrop "Heading text" %} first inside a <section>.
+     Sides alternate on their own.
+   - Section lines: automatic for every <section> inside <main>.
+   ———————————————————————————————— */
+.page {
+  overflow-x: clip;
+}
+
+.page__main {
+  position: relative;
+  isolation: isolate;
+}
+
+.page__main section,
+.article__header {
+  position: relative;
+}
+
+/* ——— Letters ——— */
+.backdrop-letter {
+  position: absolute;
+  font-family: "Bodoni Moda Display", Didot, "Bodoni 72", serif;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--fp-backdrop);
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Hero letter: one capital at the top of the page, on the side opposite the line. */
+.hero-letter {
+  position: absolute;
+  inset: 0 0 auto;
+  /* The script sets --fp-hero-height so the letter is cut at the hero's
+     lower edge. Without it, the letter runs on behind the first section. */
+  height: var(--fp-hero-height, clamp(26rem, 62vw, 44rem));
+  z-index: -1;
+  overflow: clip;
+}
+
+.hero-letter .backdrop-letter {
+  top: -0.2em;
+  font-size: clamp(22rem, 64vw, 46rem);
+}
+
+[data-hero-side="left"] > .hero-letter .backdrop-letter {
+  --fp-backdrop-from: 6%;
+  left: calc(50% + 1rem);
+  font-style: italic;
+}
+
+[data-hero-side="right"] > .hero-letter .backdrop-letter {
+  --fp-backdrop-from: -6%;
+  right: calc(50% + 2.5rem);
+}
+
+/* Section letter: clipped by its own full-width layer, so the section's
+   lines can run past the section's end. */
+.section__backdrop {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  z-index: -1;
+  overflow: clip;
+}
+
+.section__backdrop .backdrop-letter {
+  top: -0.52em;
+  font-size: clamp(20rem, 62vw, 34rem);
+}
+
+.page__main section:nth-of-type(even) > .section__backdrop .backdrop-letter {
+  left: calc(50% + 2rem);
+}
+
+.page__main section:nth-of-type(odd) > .section__backdrop .backdrop-letter {
+  right: calc(50% + 6rem);
+  font-style: italic;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The hero letter settles into place once, on load. */
+  .hero-letter .backdrop-letter {
+    animation: backdrop-settle 1.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  /* While you scroll, each section letter slides sideways behind its section. */
+  @supports (animation-timeline: view()) {
+    .section__backdrop .backdrop-letter {
+      animation: backdrop-drift linear both;
+      animation-timeline: view();
+    }
+
+    .page__main section:nth-of-type(odd) > .section__backdrop .backdrop-letter {
+      animation-direction: reverse;
+    }
+  }
+}
+
+@keyframes backdrop-settle {
+  from {
+    opacity: 0;
+    translate: var(--fp-backdrop-from, 0) 0;
+  }
+
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes backdrop-drift {
+  from {
+    translate: 10% 0;
+  }
+
+  to {
+    translate: -10% 0;
+  }
+}
+
+/* ——— Section rules ———
+   Every section starts on a rule that spans the whole screen, also when
+   the section itself sits inside the column. */
+.section--border {
+  border-top: 0;
+}
+
+.section--border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  border-top: 2px solid var(--fp-border);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  /* ——— Vertical lines on sections ———
+     A line where the column ends, from the section's rule past the next one.
+     The pattern repeats every five sections: it looks irregular but is the
+     same on every visit. */
+  .page__main .section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: calc(-1 * var(--fp-edge-over, 4rem));
+    left: 50%;
+    width: var(--fp-content-width);
+    translate: -50% 0;
+    border: 0 solid var(--fp-border);
+    pointer-events: none;
+  }
+
+  .page__main .section:nth-of-type(5n + 1)::after {
+    --fp-edge-over: 10rem;
+    border-right-width: 1px;
+  }
+
+  .page__main .section:nth-of-type(5n + 2)::after {
+    --fp-edge-over: 6rem;
+    border-left-width: 1px;
+  }
+
+  .page__main .section:nth-of-type(5n + 4)::after {
+    --fp-edge-over: 8rem;
+    border-right-width: 1px;
+  }
+
+  .page__main .section:nth-of-type(5n + 5)::after {
+    --fp-edge-over: 4rem;
+    border-left-width: 1px;
+  }
+
+  /* When the hero's line or grid is on the left, the pattern is mirrored,
+     so the first section never repeats the hero's side. */
+  [data-hero-side="left"] .section:nth-of-type(5n + 1)::after,
+  [data-hero-side="left"] .section:nth-of-type(5n + 4)::after {
+    border-width: 0 0 0 1px;
+  }
+
+  [data-hero-side="left"] .section:nth-of-type(5n + 2)::after,
+  [data-hero-side="left"] .section:nth-of-type(5n + 5)::after {
+    border-width: 0 1px 0 0;
+  }
+
+  /* ——— Hero edge ———
+     The hero of a page (.hero) or post (.article__header) follows the
+     data-hero and data-hero-side attributes that the base layout puts on <main>. */
+  .page__main :is(.hero, .article__header)::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: calc(-1 * var(--fp-hero-over, 8rem));
+    pointer-events: none;
+  }
+
+  /* Option "letter": a vertical line at the column edge. */
+  [data-hero="letter"] :is(.hero, .article__header)::after {
+    left: 50%;
+    width: var(--fp-content-width);
+    translate: -50% 0;
+    border: 0 solid var(--fp-border);
+  }
+
+  [data-hero="letter"][data-hero-side="left"] :is(.hero, .article__header)::after {
+    border-left-width: 1px;
+  }
+
+  [data-hero="letter"][data-hero-side="right"] :is(.hero, .article__header)::after {
+    border-right-width: 1px;
+  }
+
+  /* Option "grid": squared paper fills the space beside the column. It fades
+     out towards the column, and again where it runs into the next section. */
+  [data-hero="grid"] :is(.hero, .article__header)::after {
+    --fp-grid-cell: 22px;
+    --fp-grid-line: color-mix(in oklch, var(--fp-text) 8%, transparent);
+    --fp-grid-fade: linear-gradient(to bottom, #000 calc(100% - var(--fp-hero-over, 8rem) - 3rem), transparent);
+    width: calc(50vw - var(--fp-content-width) / 2);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+
+  [data-hero="grid"][data-hero-side="right"] :is(.hero, .article__header)::after {
+    left: calc(50% + var(--fp-content-width) / 2);
+    background:
+      linear-gradient(to right, var(--fp-grid-line) 1px, transparent 1px) 0 0 / var(--fp-grid-cell) var(--fp-grid-cell),
+      linear-gradient(to bottom, var(--fp-grid-line) 1px, transparent 1px) 0 0 / var(--fp-grid-cell) var(--fp-grid-cell);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 75%), var(--fp-grid-fade);
+    mask-image: linear-gradient(to right, transparent, #000 75%), var(--fp-grid-fade);
+  }
+
+  [data-hero="grid"][data-hero-side="left"] :is(.hero, .article__header)::after {
+    right: calc(50% + var(--fp-content-width) / 2);
+    background:
+      linear-gradient(to left, var(--fp-grid-line) 1px, transparent 1px) right 0 top 0 / var(--fp-grid-cell) var(--fp-grid-cell),
+      linear-gradient(to bottom, var(--fp-grid-line) 1px, transparent 1px) right 0 top 0 / var(--fp-grid-cell) var(--fp-grid-cell);
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 75%), var(--fp-grid-fade);
+    mask-image: linear-gradient(to left, transparent, #000 75%), var(--fp-grid-fade);
+  }
+}
+
+@media print {
+  .hero-letter,
+  .section__backdrop,
+  .page__main section::after,
+  .article__header::after {
+    display: none;
+  }
+
+  .section--border::before {
+    width: 100%;
+  }
+}

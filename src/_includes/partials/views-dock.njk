@@ -1,0 +1,21 @@
+<div class="tree" id="tree" hidden><div class="container"></div></div>
+
+<div class="views-dock">
+  <p class="views-hint" aria-hidden="true">psst… this page comes apart<svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 C 24 6, 32 14, 30 32"/><path d="M22 26 L 30 34 L 36 24"/></svg></p>
+  <form class="views" id="views" aria-label="Page views" hidden>
+    <fieldset>
+      <legend>View this page as</legend>
+      <div class="views__segments">
+        <input type="radio" name="view" id="view-designed" value="designed" checked><label for="view-designed">Designed</label>
+        <input type="radio" name="view" id="view-structure" value="structure"><label for="view-structure">Structure</label>
+        <input type="radio" name="view" id="view-tree" value="tree"><label for="view-tree">Accessibility tree</label>
+      </div>
+    </fieldset>
+    <p class="views__caption" id="views-caption" aria-live="polite">The page as I designed it.</p>
+  </form>
+  <button type="button" class="views-toggle" id="views-toggle" aria-expanded="false" aria-controls="views">
+    <svg class="views-toggle__open" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M8 1.5 15 5 8 8.5 1 5Z"/><path d="M1 8l7 3.5L15 8"/><path d="M1 11l7 3.5 7-3.5"/></svg>
+    <svg class="views-toggle__close" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg>
+    <span>Take this page apart</span>
+  </button>
+</div>

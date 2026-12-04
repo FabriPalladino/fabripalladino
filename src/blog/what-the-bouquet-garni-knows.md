@@ -4,6 +4,8 @@ date: 2026-05-12
 description: "A scrap of French kitchen technique, and the small daily labor we keep handing off to someone else."
 tags: ["ux-in-the-kitchen"]
 layout: layouts/post.njk
+hero: letter
+heroSide: left
 ---
 
 There's a small moment, in an otherwise decent bowl of soup, when your spoon catches a sprig of rosemary. Not a sprig anymore — a small green skeleton, pine-needle stiff, with the herbal flavor mostly cooked out of it. You navigate it to the edge of your bowl. You eat around it. The soup was working; for a second the soup wasn't.
