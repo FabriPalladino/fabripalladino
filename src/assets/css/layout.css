@@ -38,6 +38,13 @@
   gap: var(--fp-space-md);
 }
 
+/* The root carries the page colour too. Without it the browser paints
+   white wherever the page itself does not reach: behind Safari's floating
+   toolbar on iOS and in the overscroll area. */
+html {
+  background-color: var(--fp-bg);
+}
+
 /* Page wrapper */
 .page {
   min-height: 100vh;
