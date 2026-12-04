@@ -1,7 +1,7 @@
 ---
 title: "AI and Kumbaya, Revisited"
 date: 2026-12-04
-description: "Debunking two myths about AI: that it saves you time, and that real thinking only happens on pen and paper. Neither is an AI problem. Both are about being finite."
+description: "Debunking three myths about AI: that it saves you time, that real thinking only happens on pen and paper, and that ignoring AI writing protects quality."
 tags: ["ai"]
 layout: layouts/post.njk
 draft: true
@@ -48,6 +48,20 @@ Thinking happens when you wrestle with an idea: when you question it, cut it, re
 There is a finitude point here too. Pen and paper takes time, and time is exactly what we don't have in infinite supply. For someone writing in their second or third language, the slow road is slower still. Telling everyone to take it is good advice for some, and a luxury for others.
 
 So the useful question isn't which tool you used. It's whether you did the wrestling.
+
+## Myth: ignoring AI writing protects quality
+
+The third story is the one that stayed with me. One speaker said, more or less, that he doesn't answer when he can tell something was written with AI.
+
+I understand the reflex. Nobody wants to spend their limited attention on text that no one really wrote. Filtering is a reasonable response to finitude too.
+
+But look at who can afford that filter. Someone with an established name, whose inbox is full of people who want something from them, can ignore a message and lose nothing. The person who wrote it might lose a lot.
+
+Today's job market asks for two or three languages, many years of experience, and a cover letter in the right tone, often in a language you learned at school or on the job. For a lot of people, AI is how they get a fair first read. Refusing to answer them doesn't filter out slop. It filters out the people who needed help to be heard.
+
+So "I don't answer AI" is less a quality standard than a kind of snobbery, the comfortable kind you can only afford once you've made it. I don't think it's meant badly. I think it's easy to forget what the door looks like from the outside once you're through it.
+
+Judge the thought, not the tools.
 
 ## So what do we do with it
 
