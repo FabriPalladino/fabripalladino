@@ -584,17 +584,23 @@
    Background letters (home page)
    Decorative only: hidden from assistive technology in the markup.
    ———————————————————————————————— */
-.hero--backdrop,
-.section--backdrop {
-  position: relative;
-  overflow: clip;
+.page__main {
   isolation: isolate;
 }
 
-.hero__backdrop {
+.hero--backdrop,
+.section--backdrop {
+  position: relative;
+}
+
+/* The letters are clipped by their own layer, not by the section,
+   so the column edge lines can run past the section's end. */
+.hero__backdrop,
+.section__backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
+  overflow: clip;
 }
 
 .backdrop-letter {
@@ -624,7 +630,7 @@
   font-style: italic;
 }
 
-.section--backdrop > .backdrop-letter {
+.section__backdrop .backdrop-letter {
   top: -0.52em;
 }
 
@@ -667,5 +673,81 @@
 @media print {
   .backdrop-letter {
     display: none;
+  }
+}
+
+/* ————————————————————————————————
+   Section lines
+   Every section starts on a rule that spans the whole screen, also
+   when the section itself sits inside the column (inner pages).
+   On wide screens some sections also draw a vertical line where the
+   column ends. It starts at the section's rule and runs past the next
+   one by --fp-edge-over. The pattern repeats every five sections, so
+   it looks irregular but stays the same between visits.
+   ———————————————————————————————— */
+.page {
+  overflow-x: clip;
+}
+
+.page__main section {
+  position: relative;
+}
+
+.section--border {
+  border-top: 0;
+}
+
+.section--border::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  translate: -50% 0;
+  border-top: 2px solid var(--fp-border);
+  pointer-events: none;
+}
+
+@media (min-width: 900px) {
+  .page__main section::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: calc(-1 * var(--fp-edge-over, 4rem));
+    left: 50%;
+    width: var(--fp-content-width);
+    translate: -50% 0;
+    border: 0 solid var(--fp-border);
+    pointer-events: none;
+  }
+
+  .page__main section:nth-of-type(5n + 1)::after {
+    --fp-edge-over: 10rem;
+    border-right-width: 1px;
+  }
+
+  .page__main section:nth-of-type(5n + 2)::after {
+    --fp-edge-over: 6rem;
+    border-left-width: 1px;
+  }
+
+  .page__main section:nth-of-type(5n + 4)::after {
+    --fp-edge-over: 8rem;
+    border-right-width: 1px;
+  }
+
+  .page__main section:nth-of-type(5n + 5)::after {
+    --fp-edge-over: 4rem;
+    border-left-width: 1px;
+  }
+}
+
+@media print {
+  .page__main section::after {
+    display: none;
+  }
+
+  .section--border::before {
+    width: 100%;
   }
 }
