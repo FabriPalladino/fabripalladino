@@ -3,7 +3,7 @@
    ———————————————————————————————— */
 
 .small-type {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: var(--fp-text-sm);
   letter-spacing: 0.04em;
   color: var(--fp-text-muted);
@@ -92,7 +92,7 @@
   --fp-scrap: #fffdf6;
   padding: 0.4rem 0.75rem 0.3rem;
   background: var(--fp-scrap);
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
   letter-spacing: 0.02em;
   color: #1a1a1a;

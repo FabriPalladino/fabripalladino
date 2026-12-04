@@ -4,7 +4,8 @@
   width: 100%;
   max-width: var(--fp-content-width);
   margin-inline: auto;
-  padding-inline: var(--fp-space-sm);
+  /* Fluid, so the text column never gets narrower as the viewport grows. */
+  padding-inline: var(--fp-gutter);
 }
 
 .section {
@@ -24,12 +25,6 @@
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--fp-space-md);
-}
-
-@media (min-width: 600px) {
-  .container {
-    padding-inline: var(--fp-space-md);
-  }
 }
 
 /* Page wrapper */

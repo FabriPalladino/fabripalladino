@@ -8,7 +8,7 @@ td,
 ul,
 li,
 blockquote {
-  font-family: "Cabinet Grotesk", "xanti-typewriter-variable", sans-serif;
+  font-family: var(--fp-font-text);
   font-variation-settings: normal;
   font-weight: 400;
   font-style: normal;
@@ -36,55 +36,23 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: "Cabinet Grotesk", "mokoko-variable", Georgia, "Times New Roman", serif;
+  font-family: var(--fp-font-text);
   font-variation-settings: normal;
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.02em;
 }
 
+/* Mokoko's upright file has one axis, weight, from 100 to 900. The kit
+   declares the face at a single weight, so the weight is set on the axis and
+   font-weight stays normal: a heavier font-weight would add a synthetic bold.
+   Short display lines take 900; long titles take 800. */
 h1 {
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
+  font-family: var(--fp-font-display);
   font-size: var(--fp-text-hero);
   font-weight: normal;
-  font-variation-settings:
-    "wght" 900,
-    "wdth" 80,
-    "YTLC" 500,
-    "YTAS" 680,
-    "YTDE" 190,
-    "YTUC" 720,
-    "opsz" 48,
-    "GRAD" var(--fp-text-GRAD);
-  line-height: 1.0;
-}
-
-@media screen and (min-width: 600px) {
-  h1 {
-    font-variation-settings:
-      "wght" 950,
-      "wdth" 85,
-      "YTLC" 500,
-      "YTAS" 715,
-      "YTDE" 190,
-      "YTUC" 735,
-      "opsz" 64,
-      "GRAD" var(--fp-text-GRAD);
-  }
-}
-
-@media screen and (min-width: 900px) {
-  h1 {
-    font-variation-settings:
-      "wght" 1000,
-      "wdth" 94,
-      "YTLC" 500,
-      "YTAS" 730,
-      "YTDE" 220,
-      "YTUC" 750,
-      "opsz" 80,
-      "GRAD" var(--fp-text-GRAD);
-  }
+  font-variation-settings: "wght" 900;
+  line-height: 1;
 }
 
 h2 {
@@ -113,14 +81,10 @@ h6 {
 
 /* Blockquote */
 blockquote {
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
+  font-family: var(--fp-font-quote);
   font-size: var(--fp-text-xl);
-  font-variation-settings:
-    "wght" 400,
-    "wdth" 80,
-    "YTDE" 190,
-    "opsz" 40,
-    "GRAD" var(--fp-text-GRAD);
+  font-weight: normal;
+  font-variation-settings: "wght" 400;
   line-height: 1.2;
   border-left: 4px solid var(--fp-accent);
   padding-block: var(--fp-space-sm);
@@ -128,9 +92,20 @@ blockquote {
   color: var(--fp-text-muted);
 }
 
-/* Links */
+/* Paragraphs in a quotation keep the quotation's type. */
+blockquote p {
+  max-width: none;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: inherit;
+  font-variation-settings: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+
+/* Links take the type of the text around them. Navigation and short
+   labels set the typewriter face themselves. */
 a {
-  font-family: "xanti-typewriter-variable", monospace;
   color: var(--fp-accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -159,14 +134,40 @@ mark {
   font-weight: normal;
 }
 
-/* Font loading states */
-.wf-inactive body {
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: 0;
+/* Local fallbacks, sized to the width of the web font they stand in for.
+   Measured on the site's own copy: Cabinet Grotesk against Arial, Mokoko at
+   weights 800 to 900 against Georgia Bold and at 400 against Georgia, Xanti
+   Typewriter against Menlo. */
+@font-face {
+  font-family: "Cabinet Grotesk Fallback";
+  src: local("Arial");
+  font-weight: 100 600;
+  size-adjust: 94.6%;
 }
 
-.wf-active body {
-  font-family: "Cabinet Grotesk", "xanti-typewriter-variable", sans-serif;
+@font-face {
+  font-family: "Cabinet Grotesk Fallback";
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  font-weight: 601 900;
+  size-adjust: 93%;
+}
+
+@font-face {
+  font-family: "Mokoko Fallback";
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 101.5%;
+}
+
+@font-face {
+  font-family: "Mokoko Quote Fallback";
+  src: local("Georgia");
+  size-adjust: 111.4%;
+}
+
+@font-face {
+  font-family: "Xanti Fallback";
+  src: local("Menlo"), local("Menlo-Regular"), local("Courier New");
+  size-adjust: 108.7%;
 }
 
 /* Display serif for the decorative background letters.

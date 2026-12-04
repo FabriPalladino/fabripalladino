@@ -18,6 +18,13 @@
   --fp-space-xl: 6rem;
   --fp-space-2xl: 8rem;
 
+  /* Type roles. Each web font is followed by a local fallback tuned to its
+     width (typography.css), so lines break the same before and after it loads. */
+  --fp-font-text: "Cabinet Grotesk", "Cabinet Grotesk Fallback", sans-serif;
+  --fp-font-display: "mokoko-variable", "Mokoko Fallback", Georgia, serif;
+  --fp-font-quote: "mokoko-variable", "Mokoko Quote Fallback", Georgia, serif;
+  --fp-font-label: "xanti-typewriter-variable", "Xanti Fallback", monospace;
+
   /* Typography scale (fluid) */
   --fp-text-sm: clamp(0.875rem, 0.8rem + 0.2vw, 1rem);
   --fp-text-base: clamp(1.125rem, 0.9rem + 0.3vw, 1.25rem);
@@ -29,17 +36,14 @@
 
   /* Layout */
   --fp-content-width: 720px;
+  --fp-gutter: clamp(1rem, 0.5rem + 2vw, 2rem);
+  --fp-measure: 36rem;
 
   /* Transitions */
   --fp-transition: 0.3s ease;
 
   /* Border radius */
   --fp-radius: 8px;
-
-  /* Variable font axes */
-  --fp-wght-body: 450;
-  --fp-wdth-body: 100;
-  --fp-text-GRAD: 88;
 }
 
 /* Dark mode */

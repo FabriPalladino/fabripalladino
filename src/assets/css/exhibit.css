@@ -4,7 +4,7 @@
 
 /* The name stays the page's h1; the thesis is the large line. */
 .hero__name {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-variation-settings: normal;
   font-size: var(--fp-text-lg);
   font-weight: 400;
@@ -18,18 +18,14 @@
   max-width: none;
   hyphens: manual;
   margin-bottom: var(--fp-space-sm);
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-size: var(--fp-text-hero);
+  font-family: var(--fp-font-display);
+  /* Its own continuous scale: "Frameworks" stays whole at 320px. The top
+     size keeps "change every year." on one line in the full column; at
+     4.4rem it sat within a pixel of the edge and broke differently with
+     the fallback font. */
+  font-size: clamp(2rem, 1.2rem + 4vw, 4.2rem);
   font-weight: normal;
-  font-variation-settings:
-    "wght" 900,
-    "wdth" 80,
-    "YTLC" 500,
-    "YTAS" 680,
-    "YTDE" 190,
-    "YTUC" 720,
-    "opsz" 48,
-    "GRAD" var(--fp-text-GRAD);
+  font-variation-settings: "wght" 800;
   line-height: 1;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -86,7 +82,7 @@
 
 .field-exhibit__caption p,
 .field-exhibit__toggle {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: var(--fp-text-sm);
   letter-spacing: 0.04em;
 }

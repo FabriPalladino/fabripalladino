@@ -22,10 +22,8 @@
   box-shadow:
     inset 0 0 0 2px var(--fp-bg),
     inset 0 0 0 3.5px currentColor;
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-variation-settings:
-    "wght" 900,
-    "wdth" 80;
+  font-family: var(--fp-font-display);
+  font-variation-settings: "wght" 900;
   text-transform: uppercase;
   line-height: 1;
   rotate: -5deg;
@@ -48,7 +46,7 @@
 
 .typed {
   max-width: 34rem;
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
   line-height: 1.55;
   letter-spacing: 0.01em;
@@ -115,10 +113,8 @@
 }
 
 .bizcard__name {
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-variation-settings:
-    "wght" 900,
-    "wdth" 80;
+  font-family: var(--fp-font-display);
+  font-variation-settings: "wght" 900;
   font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.1rem);
   line-height: 1;
   letter-spacing: -0.03em;
@@ -126,7 +122,7 @@
 
 .bizcard__role {
   margin-top: 0.4rem;
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -140,7 +136,7 @@
 }
 
 .bizcard__lines a {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: clamp(0.85rem, 0.75rem + 0.35vw, 1.05rem);
   letter-spacing: 0.02em;
   color: var(--fp-card-ink);
@@ -178,7 +174,7 @@
   margin-top: 0.9rem;
   padding-top: 0.6rem;
   border-top: 1px solid #e0e0e0;
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.85rem);
   letter-spacing: 0.06em;
   color: var(--fp-card-muted);
@@ -237,7 +233,7 @@
   padding: 0;
   border: 0;
   background: none;
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: var(--fp-text-sm);
   letter-spacing: 0.04em;
   color: var(--fp-accent);

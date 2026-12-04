@@ -31,7 +31,7 @@ This is an **11ty (Eleventy) 3.x static site** with Vite for asset bundling. It 
   - `_includes/layouts/` — Nunjucks page layouts (base.njk, page.njk, post.njk)
   - `_includes/partials/` — Reusable partials (header.njk, footer.njk, seo.njk)
   - `assets/css/` — CSS with `main.css` as entry point (tokens, typography, layout, components, animations, reset)
-  - `assets/ts/` — TypeScript modules (main.ts, dark-mode.ts, scroll-reveal.ts, fonts.ts)
+  - `assets/ts/` — TypeScript modules (main.ts, dark-mode.ts, scroll-reveal.ts)
   - `assets/images/` — Static images
   - `blog/` — Markdown blog posts with frontmatter
   - Root `.njk` files → pages (index, about, contact, resume, blog)
@@ -56,11 +56,11 @@ Each `.njk` file in `src/` becomes a page. Blog posts in `src/blog/*.md` use the
 
 - Plain CSS with CSS Custom Properties (all prefixed `--fp-*`)
 - Design tokens in `tokens.css` with light/dark mode via `[data-theme]` attribute
-- Variable font support via `font-variation-settings` (wght, wdth, opsz, GRAD)
+- Mokoko is a variable font with one axis, weight (100–900), set with `font-variation-settings: "wght"` because the kit declares the face at a single weight
 - Fluid responsive typography using `clamp()`
 - Three breakpoints: 600px, 900px, 1200px
-- Fonts: Adobe TypeKit (CDN) for xanti-typewriter-variable, mokoko-variable, Amstelvar
-- FontFaceObserver for async font loading with `.wf-active`/`.wf-inactive` CSS classes
+- Fonts: Adobe TypeKit (CDN) for xanti-typewriter-variable and mokoko-variable; Fontshare (CDN) for Cabinet Grotesk
+- Font roles are tokens in `tokens.css` (`--fp-font-text`, `--fp-font-display`, `--fp-font-quote`, `--fp-font-label`); each web font has a local fallback sized with `size-adjust` in `typography.css`, so no font-loading script is needed
 
 ### Dark mode
 

@@ -65,7 +65,7 @@
   content: counter(help, decimal-leading-zero);
   display: block;
   margin-bottom: 1.1rem;
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
   letter-spacing: 0.08em;
   color: var(--fp-text-muted);

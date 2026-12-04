@@ -15,7 +15,7 @@
 }
 
 .header__logo {
-  font-family: "mokoko-variable", Georgia, serif;
+  font-family: var(--fp-font-display);
   font-size: var(--fp-text-lg);
   font-variation-settings: "wght" 800;
   text-decoration: none;
@@ -62,6 +62,7 @@
 }
 
 .header__nav a {
+  font-family: var(--fp-font-label);
   font-size: var(--fp-text-sm);
   text-decoration: none;
   color: var(--fp-text-muted);
@@ -161,6 +162,11 @@
   padding-bottom: var(--fp-space-md);
 }
 
+.footer__nav a,
+.footer__links a {
+  font-family: var(--fp-font-label);
+}
+
 .footer__nav a {
   padding-block: var(--fp-space-xs);
   color: var(--fp-text);
@@ -200,7 +206,7 @@
 }
 
 .hero__subtitle {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: var(--fp-text-xl);
   color: var(--fp-text-muted);
   font-weight: 400;
@@ -288,7 +294,7 @@
 }
 
 .post-list__meta {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: var(--fp-text-sm);
   color: var(--fp-text-muted);
 }
@@ -306,28 +312,69 @@
 }
 
 .article__meta {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-label);
   font-size: var(--fp-text-sm);
   color: var(--fp-text-muted);
   margin-bottom: var(--fp-space-sm);
 }
 
+/* Long titles: a smaller scale and a lighter weight than the display h1. */
+.article__title {
+  font-size: clamp(2rem, 1.5rem + 2.5vw, 3.5rem);
+  font-variation-settings: "wght" 800;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.article__summary {
+  max-width: var(--fp-measure);
+  margin-top: var(--fp-space-sm);
+  font-size: clamp(1.125rem, 1rem + 0.6vw, 1.375rem);
+  line-height: 1.4;
+  hyphens: manual;
+  color: var(--fp-text-muted);
+}
+
+/* Reading copy: 18 to 20px, about 65 characters to a full line. */
 .article__content {
+  max-width: var(--fp-measure);
   padding-bottom: var(--fp-space-xl);
+  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
+  line-height: 1.55;
+}
+
+@media (min-width: 600px) {
+  .article__content {
+    line-height: 1.6;
+  }
 }
 
 .article__content p {
   margin-bottom: var(--fp-space-sm);
+  font-size: inherit;
+  line-height: inherit;
 }
 
+.article__content blockquote p {
+  margin-bottom: 0;
+}
+
+.article__content blockquote p + p {
+  margin-top: var(--fp-space-xs);
+}
+
+/* Section headings stay below the title in size. */
 .article__content h2 {
   margin-top: var(--fp-space-lg);
   margin-bottom: var(--fp-space-sm);
+  font-size: var(--fp-text-xl);
 }
 
 .article__content h3 {
   margin-top: var(--fp-space-md);
   margin-bottom: var(--fp-space-xs);
+  font-size: var(--fp-text-lg);
 }
 
 .article__content ul,
@@ -446,6 +493,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5em;
+  font-family: var(--fp-font-label);
   font-size: var(--fp-text-base);
   color: var(--fp-accent);
   text-decoration: none;

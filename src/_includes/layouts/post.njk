@@ -6,9 +6,9 @@ layout: layouts/base.njk
     <div class="article__meta">
       <time datetime="{{ date | readableDate }}">{{ date | readableDate }}</time>
     </div>
-    <h1>{{ title }}</h1>
+    <h1 class="article__title">{{ title }}</h1>
     {% if description %}
-      <p class="hero__subtitle">{{ description }}</p>
+      <p class="article__summary">{{ description }}</p>
     {% endif %}
   </header>
 
