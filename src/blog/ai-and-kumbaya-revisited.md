@@ -1,7 +1,7 @@
 ---
 title: "AI and Kumbaya, Revisited"
 date: 2026-12-04
-description: "Debunking myths about AI, starting with the biggest one: it doesn't save you time. That isn't a flaw in the tools. It's what being finite means."
+description: "Debunking two myths about AI: that it saves you time, and that real thinking only happens on pen and paper. Neither is an AI problem. Both are about being finite."
 tags: ["ai"]
 layout: layouts/post.njk
 draft: true
@@ -36,6 +36,18 @@ His point is not that productivity is bad. It is that the promise behind it, a d
 Seen this way, "AI doesn't save time" stops being an AI problem. It is the human condition, with a new tool in its hand.
 
 That is also why the kumbaya mood doesn't help me much. Treating AI as a moral emergency suggests something new is being taken from us. Most of what worries us is very old: too much to do, too little time, and the hope that the next tool will finally fix that.
+
+## Myth: real thinking happens on pen and paper
+
+The second story came from the same stage. We should slow down, close the laptop and organise our thoughts with pen and paper. Writing with AI, the reasoning goes, means you skipped the thinking.
+
+I like pen and paper. Some of my best ideas started as a messy sketch. But the paper was never what did the thinking. It was a place to put it.
+
+Thinking happens when you wrestle with an idea: when you question it, cut it, rewrite it, and notice it doesn't hold. You can do that with a pencil, in a conversation, on a whiteboard, or in a back-and-forth with a model that pushes back on you. You can also skip it with any of them. A notebook full of copied quotes is not more thoughtful than a draft you argued with.
+
+There is a finitude point here too. Pen and paper takes time, and time is exactly what we don't have in infinite supply. For someone writing in their second or third language, the slow road is slower still. Telling everyone to take it is good advice for some, and a luxury for others.
+
+So the useful question isn't which tool you used. It's whether you did the wrestling.
 
 ## So what do we do with it
 
