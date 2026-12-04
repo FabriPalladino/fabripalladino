@@ -336,18 +336,13 @@
   color: var(--fp-text-muted);
 }
 
-/* Reading copy: 18 to 20px, about 65 characters to a full line. */
+/* Reading copy, in rem so it grows with the reader's default font size:
+   about 19px on narrow screens and 21px on wide ones at a 16px root. */
 .article__content {
   max-width: var(--fp-measure);
   padding-bottom: var(--fp-space-xl);
-  font-size: clamp(1.125rem, 1rem + 0.5vw, 1.25rem);
-  line-height: 1.55;
-}
-
-@media (min-width: 600px) {
-  .article__content {
-    line-height: 1.6;
-  }
+  font-size: clamp(1.1875rem, 1.0625rem + 0.5vw, 1.3125rem);
+  line-height: 1.6;
 }
 
 .article__content p {
