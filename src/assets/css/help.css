@@ -66,8 +66,8 @@
   display: block;
   margin-bottom: 1.1rem;
   font-family: var(--fp-font-mono);
-  font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
-  letter-spacing: 0.08em;
+  font-size: var(--fp-text-sm);
+  letter-spacing: 0.04em;
   color: var(--fp-text-muted);
 }
 

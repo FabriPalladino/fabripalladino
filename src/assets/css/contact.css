@@ -46,12 +46,11 @@
   letter-spacing: 0.04em;
 }
 
+/* The page's key fact, so it is set as text, one step up. */
 .typed {
   max-width: 34rem;
-  font-family: var(--fp-font-mono);
-  font-size: clamp(1.05rem, 0.95rem + 0.4vw, 1.3rem);
-  line-height: 1.55;
-  letter-spacing: 0.01em;
+  font-size: var(--fp-text-lg);
+  line-height: 1.4;
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -127,7 +126,7 @@
   margin-top: 0.4rem;
   font-family: var(--fp-font-mono);
   font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--fp-card-muted);
 }
@@ -141,7 +140,7 @@
 .bizcard__lines a {
   font-family: var(--fp-font-mono);
   font-size: clamp(0.85rem, 0.75rem + 0.35vw, 1.05rem);
-  letter-spacing: 0.02em;
+  letter-spacing: 0.04em;
   color: var(--fp-card-ink);
   text-decoration: none;
   overflow-wrap: break-word;
@@ -179,7 +178,7 @@
   border-top: 1px solid #e0e0e0;
   font-family: var(--fp-font-mono);
   font-size: clamp(0.72rem, 0.68rem + 0.15vw, 0.85rem);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.04em;
   color: var(--fp-card-muted);
 }
 

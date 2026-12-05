@@ -62,7 +62,12 @@
   gap: var(--fp-space-xs);
 }
 
+/* The typewriter, by rule: notes about the content (where you are, when it
+   was written, what a part is called) and things you press. Notes are muted;
+   anything you press is accent and underlined. Sentences go in the text face,
+   except the one- or two-line standfirst under a title. */
 .header__nav a {
+  font-family: var(--fp-font-mono);
   font-size: var(--fp-text-sm);
   text-decoration: none;
   color: var(--fp-text-muted);
@@ -160,6 +165,11 @@
   flex-wrap: wrap;
   gap: 0 var(--fp-space-sm);
   padding-bottom: var(--fp-space-md);
+}
+
+.footer__nav a,
+.footer__links a {
+  font-family: var(--fp-font-mono);
 }
 
 .footer__nav a {
@@ -297,11 +307,8 @@
   color: var(--fp-text-muted);
 }
 
-/* The excerpt sits inside the card's link, which is set in the typewriter.
-   In a preview it reads as text, so it takes the text face. */
 .post-list__description {
   margin-top: var(--fp-space-xs);
-  font-family: var(--fp-font-text);
   color: var(--fp-text-muted);
 }
 
@@ -390,7 +397,6 @@
 .article__back {
   display: inline-block;
   margin-top: var(--fp-space-md);
-  font-size: var(--fp-text-sm);
 }
 
 /* ————————————————————————————————
@@ -449,23 +455,48 @@
 /* ————————————————————————————————
    CTA Link
    ———————————————————————————————— */
+/* Something you press: typewriter, accent, underlined. The arrow sits
+   outside the underline and moves on hover. */
 .cta-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5em;
+  font-family: var(--fp-font-mono);
   font-size: var(--fp-text-base);
+  letter-spacing: 0.04em;
   color: var(--fp-accent);
-  text-decoration: none;
-  transition: gap var(--fp-transition);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 .cta-link:hover {
-  gap: 0.75em;
   color: var(--fp-text);
+}
+
+.cta-link::after,
+.cta-link--back::before {
+  display: inline-block;
+  transition: translate var(--fp-transition);
 }
 
 .cta-link::after {
   content: "\2192";
+  margin-left: 0.5em;
+}
+
+.cta-link:hover::after {
+  translate: 0.25em 0;
+}
+
+.cta-link--back::after {
+  content: none;
+}
+
+.cta-link--back::before {
+  content: "\2190";
+  margin-right: 0.5em;
+}
+
+.cta-link--back:hover::before {
+  translate: -0.25em 0;
 }
 
 /* ————————————————————————————————

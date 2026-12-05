@@ -60,6 +60,7 @@ Each `.njk` file in `src/` becomes a page. Blog posts in `src/blog/*.md` use the
 - Fluid responsive typography using `clamp()`
 - Breakpoints in em (mainly 37.5em and 56.25em, i.e. 600px and 900px at 16px), so they follow the reader's default font size
 - Fonts, all self-hosted OFL in `src/assets/fonts/` (licences alongside): Bricolage Grotesque variable (text and display: opsz 12–96, wdth 75–100, wght 200–800), Courier Prime 400/700 (typewriter for meta, labels, navigation), Bodoni Moda subset (background letters), Caveat 600 (pen notes)
+- Typewriter rule: Courier Prime marks notes about the content (navigation, dates, labels, tags), muted, and things you press (`.cta-link`, controls), accent and underlined. Sentences use the text face, except the one- or two-line subtitle under a title. Links inherit the surrounding face; the typewriter is set by class, never on `a` globally
 - Font tokens: `--fp-font-text`, `--fp-font-mono`, `--fp-font-hand`; weights via `--fp-wght-*`, which `--fp-wght-shift` lowers in dark mode
 - Loading: `font-display: swap` plus metric-matched fallback faces (`Bricolage Fallback`, `Courier Fallback`) in `typography.css`; no loader script
 

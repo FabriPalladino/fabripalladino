@@ -169,18 +169,14 @@ blockquote {
 }
 
 /* ——— Links ———
-   The typewriter marks navigation, labels and calls to action.
-   Links inside running text stay in the text face, so paragraphs keep their texture. */
+   Links keep the face of the text around them. The typewriter is given by
+   class to navigation, calls to action and controls (see components.css),
+   so a link wrapped around a card never turns its contents into notes. */
 a {
-  font-family: var(--fp-font-mono);
   color: var(--fp-accent);
   text-decoration: underline;
   text-underline-offset: 0.15em;
   transition: color var(--fp-transition);
-}
-
-:is(p, blockquote, .article__content li) a:not([class]) {
-  font-family: inherit;
 }
 
 a:hover {
