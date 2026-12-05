@@ -1,15 +1,14 @@
 ---
-title: "Why Freelancers Matter"
+title: "Judgment call"
 date: 2026-11-10
 description: "Being independent is a bet on where your edge is. Framework contracts that buy days, not judgement, make that edge disappear."
 tags: ["freelancing"]
 layout: layouts/post.njk
-draft: true
 ---
 
 After a long assignment, you get comfortable. You forget what being a freelancer really means.
 
-I did.
+I did. 
 
 Being independent is too often treated as a workaround. A tax trick, a way around an employment contract.
 
