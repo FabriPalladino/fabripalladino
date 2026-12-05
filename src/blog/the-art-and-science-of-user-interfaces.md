@@ -1,35 +1,25 @@
 ---
-title: "The Art and Science of User Interfaces"
+title: "Frameworks Change, People Don't"
 date: 2026-02-24
-description: "On the intersection of craft and empathy in front-end development — why frameworks change every year, but people don't."
+description: "[bridge: Frameworks change every year. The person pressing the button doesn't.]"
 tags: ["css", "accessibility", "design"]
 layout: layouts/post.njk
 hero: grid
 heroSide: right
 ---
 
-Building user interfaces is equal parts art and science. It's the discipline of making complex systems feel effortless, of turning code into something people can touch, read, and navigate without thinking.
+I have grown professionally accustomed to the general view of CSS and HTML as not real programming languages. While that is technically true for HTML, better defined as a markup language, the snobbery completely ignores what the two languages together build the base for: the final user experience.
 
-## The Craft
+These languages connect directly to the human using them, and translating behaviour goes through the craft of writing semantic HTML. [bridge: Every action a person takes on a page has to be written down in the markup first.]
 
-HTML and CSS are often dismissed as "not real programming," but they are the foundation of every experience on the web. A clean, semantic HTML structure is an act of accessibility — it ensures that every user, regardless of ability, can consume and interact with the content.
+I once built a nice full-background video, without a play and pause button. Someone opening the website had no way of stopping it.
 
-CSS, especially with modern features like Custom Properties, Container Queries, and variable fonts, has become an incredibly expressive language. The possibilities for responsive, adaptive, and beautiful interfaces have never been greater.
+I found out what reduced motion was for while working on a report on accessibility. [bridge: Some people get dizzy or sick from motion on a screen, and many of them turn on "Reduce motion" in their phone or computer settings.] [bridge: A page can read that choice through CSS, with the `prefers-reduced-motion` media query.] So I changed it: I added a button to play and pause.
 
-## People First
+The best interfaces are invisible. They don't draw attention to themselves; they simply work. This requires deep empathy: understanding that some users navigate with keyboards, that some can't see color, that some are on slow connections with small screens.
 
-The best interfaces are invisible. They don't draw attention to themselves — they simply work. This requires deep empathy: understanding that some users navigate with keyboards, that some can't see color, that some are on slow connections with small screens.
+Frameworks change every year. Build tools come and go. But the fundamentals (HTML, CSS, accessibility, performance) remain constant. [bridge: They last because the behaviour they translate does not change.]
 
-Frameworks change every year. Build tools come and go. But the fundamentals — HTML, CSS, accessibility, performance — remain constant. Investing in these skills pays dividends across every technology shift.
+[bridge: Somewhere on that page there is now a small button in the corner.] [bridge: Most visitors will never press it.] [bridge: The ones who need it can.]
 
-## Design Systems
-
-A design system isn't just a component library. It's a shared language between design and development, a set of constraints that paradoxically enable creativity. When the patterns are consistent, teams can focus on solving real problems instead of reinventing buttons.
-
-Building a good design system requires understanding both the pixel-level detail and the big-picture architecture. It's about making the right thing the easy thing.
-
-## Looking Forward
-
-The web platform keeps evolving. CSS `:has()`, view transitions, variable fonts, the Popover API — each new feature brings us closer to building rich experiences without the weight of frameworks. And that's exciting.
-
-The future of front-end development isn't about choosing the right framework. It's about understanding the platform deeply enough to build experiences that are fast, accessible, and beautiful — for everyone.
+It's about making the right thing the easy thing.
