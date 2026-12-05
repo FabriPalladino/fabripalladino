@@ -14,7 +14,7 @@ These languages connect directly to the human using them, and translating behavi
 
 I once built a nice full-background video, without a play and pause button. Someone opening the website had no way of stopping it.
 
-I found out what reduced motion was for while working on a report on accessibility. [bridge: Some people get dizzy or sick from motion on a screen, and many of them turn on "Reduce motion" in their phone or computer settings.] [bridge: A page can read that choice through CSS, with the `prefers-reduced-motion` media query.] So I changed it: I added a button to play and pause.
+I found out what reduced motion was for while working on a report on accessibility. [bridge: Some people get dizzy or sick from motion on a screen, and many of them turn on "Reduce motion" in their phone or computer settings.] [bridge: A page can read that choice through CSS, with the `prefers-reduced-motion` media query.] So I changed it: I added a button to play and pause, and made the video respect the reduced motion setting.
 
 The best interfaces are invisible. They don't draw attention to themselves; they simply work. This requires deep empathy: understanding that some users navigate with keyboards, that some can't see color, that some are on slow connections with small screens.
 
