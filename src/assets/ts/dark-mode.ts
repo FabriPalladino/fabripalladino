@@ -1,15 +1,7 @@
 export function initDarkMode(): void {
   const root = document.documentElement;
-  const stored = localStorage.getItem("theme");
 
-  // Apply stored preference or system preference
-  if (stored) {
-    root.setAttribute("data-theme", stored);
-  } else if (window.matchMedia("(prefers-color-scheme: dark)").matches) {
-    root.setAttribute("data-theme", "dark");
-  } else {
-    root.setAttribute("data-theme", "light");
-  }
+  // The starting theme is set by an inline script in base.njk, before first paint.
 
   // Listen for system preference changes
   window

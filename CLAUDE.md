@@ -31,7 +31,7 @@ This is an **11ty (Eleventy) 3.x static site** with Vite for asset bundling. It 
   - `_includes/layouts/` — Nunjucks page layouts (base.njk, page.njk, post.njk)
   - `_includes/partials/` — Reusable partials (header.njk, footer.njk, seo.njk)
   - `assets/css/` — CSS with `main.css` as entry point (tokens, typography, layout, components, animations, reset)
-  - `assets/ts/` — TypeScript modules (main.ts, dark-mode.ts, scroll-reveal.ts, fonts.ts)
+  - `assets/ts/` — TypeScript modules (main.ts, dark-mode.ts, scroll-reveal.ts, views.ts and others)
   - `assets/images/` — Static images
   - `blog/` — Markdown blog posts with frontmatter
   - Root `.njk` files → pages (index, about, contact, resume, blog)
@@ -56,11 +56,12 @@ Each `.njk` file in `src/` becomes a page. Blog posts in `src/blog/*.md` use the
 
 - Plain CSS with CSS Custom Properties (all prefixed `--fp-*`)
 - Design tokens in `tokens.css` with light/dark mode via `[data-theme]` attribute
-- Variable font support via `font-variation-settings` (wght, wdth, opsz, GRAD)
+- Variable font axes driven by `font-weight` and `font-stretch` (the `@font-face` rules declare ranges); `font-optical-sizing: auto` handles `opsz`. Avoid `font-variation-settings`
 - Fluid responsive typography using `clamp()`
-- Three breakpoints: 600px, 900px, 1200px
-- Fonts: Adobe TypeKit (CDN) for xanti-typewriter-variable, mokoko-variable, Amstelvar
-- FontFaceObserver for async font loading with `.wf-active`/`.wf-inactive` CSS classes
+- Breakpoints in em (mainly 37.5em and 56.25em, i.e. 600px and 900px at 16px), so they follow the reader's default font size
+- Fonts, all self-hosted OFL in `src/assets/fonts/` (licences alongside): Bricolage Grotesque variable (text and display: opsz 12–96, wdth 75–100, wght 200–800), Courier Prime 400/700 (typewriter for meta, labels, navigation), Bodoni Moda subset (background letters), Caveat 600 (pen notes)
+- Font tokens: `--fp-font-text`, `--fp-font-mono`, `--fp-font-hand`; weights via `--fp-wght-*`, which `--fp-wght-shift` lowers in dark mode
+- Loading: `font-display: swap` plus metric-matched fallback faces (`Bricolage Fallback`, `Courier Fallback`) in `typography.css`; no loader script
 
 ### Dark mode
 

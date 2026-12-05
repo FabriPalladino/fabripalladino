@@ -1,172 +1,55 @@
-/* Typography — Variable font system */
+/* Typography — Variable font system
+   Text and display: Bricolage Grotesque, one variable file with three axes
+   (opsz 12–96, wdth 75–100, wght 200–800). Meta and labels: Courier Prime.
+   Ornament: Bodoni Moda (background letters) and Caveat (pen notes).
+   All self-hosted under the SIL Open Font License; licences sit next to the files. */
 
-/* Base body text */
-body,
-p,
-th,
-td,
-ul,
-li,
-blockquote {
-  font-family: "Cabinet Grotesk", "xanti-typewriter-variable", sans-serif;
-  font-variation-settings: normal;
+/* ——— Font faces ———
+   Ranges in the descriptors let font-weight and font-stretch drive the axes,
+   so no rule needs font-variation-settings. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("../fonts/bricolage-grotesque-vf.woff2") format("woff2");
+  font-weight: 200 800;
+  font-stretch: 75% 100%;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Arial resized to Bricolage's average width and vertical metrics,
+   so the swap from fallback to web font moves the layout as little as possible. */
+@font-face {
+  font-family: "Bricolage Fallback";
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica");
+  size-adjust: 106.76%;
+  ascent-override: 87.11%;
+  descent-override: 25.29%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/courier-prime-400.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+  font-display: swap;
 }
 
-body {
-  font-size: var(--fp-text-base);
-  color: var(--fp-text);
-  line-height: 1.6;
-}
-
-/* Paragraph */
-p {
-  max-width: 38em;
-  hyphens: auto;
-  letter-spacing: -0.01em;
-  font-size: var(--fp-text-base);
-  line-height: 1.6;
-}
-
-/* Headings — Cabinet Grotesk */
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: "Cabinet Grotesk", "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-variation-settings: normal;
+@font-face {
+  font-family: "Courier Prime";
+  src: url("../fonts/courier-prime-700.woff2") format("woff2");
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
+  font-style: normal;
+  font-display: swap;
 }
 
-h1 {
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-size: var(--fp-text-hero);
-  font-weight: normal;
-  font-variation-settings:
-    "wght" 900,
-    "wdth" 80,
-    "YTLC" 500,
-    "YTAS" 680,
-    "YTDE" 190,
-    "YTUC" 720,
-    "opsz" 48,
-    "GRAD" var(--fp-text-GRAD);
-  line-height: 1.0;
-}
-
-@media screen and (min-width: 600px) {
-  h1 {
-    font-variation-settings:
-      "wght" 950,
-      "wdth" 85,
-      "YTLC" 500,
-      "YTAS" 715,
-      "YTDE" 190,
-      "YTUC" 735,
-      "opsz" 64,
-      "GRAD" var(--fp-text-GRAD);
-  }
-}
-
-@media screen and (min-width: 900px) {
-  h1 {
-    font-variation-settings:
-      "wght" 1000,
-      "wdth" 94,
-      "YTLC" 500,
-      "YTAS" 730,
-      "YTDE" 220,
-      "YTUC" 750,
-      "opsz" 80,
-      "GRAD" var(--fp-text-GRAD);
-  }
-}
-
-h2 {
-  font-size: var(--fp-text-3xl);
-  font-weight: 800;
-  line-height: 1.15;
-}
-
-h3 {
-  font-size: var(--fp-text-2xl);
-}
-
-h4 {
-  font-size: var(--fp-text-xl);
-}
-
-h5 {
-  font-size: var(--fp-text-lg);
-}
-
-h6 {
-  font-size: var(--fp-text-base);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-/* Blockquote */
-blockquote {
-  font-family: "mokoko-variable", Georgia, "Times New Roman", serif;
-  font-size: var(--fp-text-xl);
-  font-variation-settings:
-    "wght" 400,
-    "wdth" 80,
-    "YTDE" 190,
-    "opsz" 40,
-    "GRAD" var(--fp-text-GRAD);
-  line-height: 1.2;
-  border-left: 4px solid var(--fp-accent);
-  padding-block: var(--fp-space-sm);
-  padding-left: var(--fp-space-md);
-  color: var(--fp-text-muted);
-}
-
-/* Links */
-a {
-  font-family: "xanti-typewriter-variable", monospace;
-  color: var(--fp-accent);
-  text-decoration: underline;
-  text-underline-offset: 0.15em;
-  transition: color var(--fp-transition);
-}
-
-a:hover {
-  color: var(--fp-text);
-}
-
-/* Strong */
-strong {
-  font-variation-settings: "wght" 700;
-}
-
-/* Small */
-small {
-  font-size: var(--fp-text-sm);
-  color: var(--fp-text-muted);
-}
-
-/* Mark */
-mark {
-  background: transparent;
-  color: var(--fp-accent);
-  font-weight: normal;
-}
-
-/* Font loading states */
-.wf-inactive body {
-  font-family: Georgia, "Times New Roman", serif;
-  letter-spacing: 0;
-}
-
-.wf-active body {
-  font-family: "Cabinet Grotesk", "xanti-typewriter-variable", sans-serif;
+@font-face {
+  font-family: "Courier Fallback";
+  src: local("Courier New"), local("Courier");
+  size-adjust: 99.92%;
+  ascent-override: 78.19%;
+  descent-override: 34.21%;
+  line-gap-override: 0%;
 }
 
 /* Display serif for the decorative background letters.
@@ -194,4 +77,135 @@ mark {
   font-weight: 600;
   font-style: normal;
   font-display: swap;
+}
+
+/* ——— Base text ——— */
+body {
+  font-family: var(--fp-font-text);
+  font-size: var(--fp-text-base);
+  font-weight: var(--fp-wght-text);
+  font-optical-sizing: auto;
+  color: var(--fp-text);
+  line-height: 1.6;
+}
+
+/* Paragraph: line-height is a CSS lock (Tim Brown). Short lines on phones get
+   tighter leading, long lines on desktop get more: 1.35 at 320px to 1.6 at 720px. */
+p {
+  max-width: 38em;
+  hyphens: auto;
+  hyphenate-limit-chars: 6 3 3;
+  text-wrap: pretty;
+  letter-spacing: -0.005em;
+  font-size: var(--fp-text-base);
+  line-height: clamp(1.35em, 1.221rem + 1.4875vw, 1.6em);
+}
+
+li {
+  text-wrap: pretty;
+}
+
+/* ——— Headings ——— */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--fp-font-text);
+  font-weight: var(--fp-wght-heading);
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Display: heavy and condensed, opening up a little on wide screens. */
+h1 {
+  font-size: var(--fp-text-hero);
+  font-weight: var(--fp-wght-display);
+  font-stretch: var(--fp-wdth-display);
+  letter-spacing: var(--fp-track-display);
+  line-height: 1.05;
+}
+
+h2 {
+  font-size: var(--fp-text-3xl);
+  font-weight: var(--fp-wght-display);
+  font-stretch: 90%;
+  line-height: 1.1;
+}
+
+h3 {
+  font-size: var(--fp-text-2xl);
+}
+
+h4 {
+  font-size: var(--fp-text-xl);
+}
+
+h5 {
+  font-size: var(--fp-text-lg);
+}
+
+h6 {
+  font-size: var(--fp-text-base);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-feature-settings: "case";
+}
+
+@media (min-width: 56.25em) {
+  h1 {
+    line-height: 1;
+  }
+}
+
+/* ——— Blockquote ——— */
+blockquote {
+  font-size: var(--fp-text-xl);
+  font-weight: var(--fp-wght-text);
+  font-stretch: 85%;
+  line-height: 1.2;
+  text-wrap: balance;
+  hanging-punctuation: first;
+  border-left: 4px solid var(--fp-accent);
+  padding-block: var(--fp-space-sm);
+  padding-left: var(--fp-space-md);
+  color: var(--fp-text-muted);
+}
+
+/* ——— Links ———
+   The typewriter marks navigation, labels and calls to action.
+   Links inside running text stay in the text face, so paragraphs keep their texture. */
+a {
+  font-family: var(--fp-font-mono);
+  color: var(--fp-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: color var(--fp-transition);
+}
+
+:is(p, blockquote, .article__content li) a:not([class]) {
+  font-family: inherit;
+}
+
+a:hover {
+  color: var(--fp-text);
+}
+
+/* ——— Inline ——— */
+strong,
+b {
+  font-weight: var(--fp-wght-strong);
+}
+
+small {
+  font-size: var(--fp-text-sm);
+  color: var(--fp-text-muted);
+}
+
+mark {
+  background: transparent;
+  color: var(--fp-accent);
+  font-weight: var(--fp-wght-text);
 }

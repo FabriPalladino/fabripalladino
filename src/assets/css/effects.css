@@ -153,7 +153,7 @@
   pointer-events: none;
 }
 
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   /* ——— Vertical lines on sections ———
      A line where the column ends, from the section's rule past the next one.
      The pattern repeats every five sections: it looks irregular but is the

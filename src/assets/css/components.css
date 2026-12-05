@@ -15,9 +15,10 @@
 }
 
 .header__logo {
-  font-family: "mokoko-variable", Georgia, serif;
+  font-family: var(--fp-font-text);
   font-size: var(--fp-text-lg);
-  font-variation-settings: "wght" 800;
+  font-weight: var(--fp-wght-display);
+  font-stretch: 80%;
   text-decoration: none;
   color: var(--fp-text);
   white-space: nowrap;
@@ -47,7 +48,7 @@
   padding-block: var(--fp-space-xs);
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .header__nav {
     order: 0;
     flex-basis: auto;
@@ -146,7 +147,7 @@
   text-align: center;
 }
 
-@media (min-width: 600px) {
+@media (min-width: 37.5em) {
   .footer__inner {
     flex-direction: row;
     justify-content: space-between;
@@ -200,7 +201,7 @@
 }
 
 .hero__subtitle {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-mono);
   font-size: var(--fp-text-xl);
   color: var(--fp-text-muted);
   font-weight: 400;
@@ -251,7 +252,7 @@
   border-radius: var(--fp-radius);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 37.5em) {
   .about__portrait {
     float: none;
     display: block;
@@ -288,7 +289,7 @@
 }
 
 .post-list__meta {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-mono);
   font-size: var(--fp-text-sm);
   color: var(--fp-text-muted);
 }
@@ -306,7 +307,7 @@
 }
 
 .article__meta {
-  font-family: "xanti-typewriter-variable", monospace;
+  font-family: var(--fp-font-mono);
   font-size: var(--fp-text-sm);
   color: var(--fp-text-muted);
   margin-bottom: var(--fp-space-sm);
