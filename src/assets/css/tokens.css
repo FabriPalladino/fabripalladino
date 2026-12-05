@@ -18,17 +18,25 @@
   --fp-space-xl: 6rem;
   --fp-space-2xl: 8rem;
 
-  /* Typography scale (fluid) */
-  --fp-text-sm: clamp(0.875rem, 0.8rem + 0.2vw, 1rem);
-  --fp-text-base: clamp(1.125rem, 0.9rem + 0.3vw, 1.25rem);
-  --fp-text-lg: clamp(1.25rem, 1rem + 0.5vw, 1.5rem);
-  --fp-text-xl: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
-  --fp-text-2xl: clamp(2rem, 1.5rem + 1.5vw, 3rem);
-  --fp-text-3xl: clamp(2.5rem, 1.8rem + 2vw, 4rem);
-  --fp-text-hero: clamp(3rem, 2rem + 3vw, 5.5rem);
+  /* Typography scale (fluid)
+     One modular scale, locked between 320px and 1200px viewports:
+     ratio 1.2 on phones (18px base), 1.333 on desktop (20px base).
+     Each step mixes rem with vw, so text still grows when the reader zooms. */
+  --fp-text-sm: 0.9375rem; /* 15px */
+  --fp-text-base: clamp(1.125rem, 1.08rem + 0.2273vw, 1.25rem); /* 18 → 20px */
+  --fp-text-lg: clamp(1.35rem, 1.235rem + 0.575vw, 1.666rem); /* 21.6 → 26.7px */
+  --fp-text-xl: clamp(1.62rem, 1.401rem + 1.093vw, 2.221rem); /* 25.9 → 35.5px */
+  --fp-text-2xl: clamp(1.944rem, 1.574rem + 1.849vw, 2.961rem); /* 31.1 → 47.4px */
+  --fp-text-3xl: clamp(2.333rem, 1.746rem + 2.934vw, 3.947rem); /* 37.3 → 63.1px */
+  --fp-text-hero: clamp(2.799rem, 1.904rem + 4.476vw, 5.261rem); /* 44.8 → 84.2px */
+
+  /* Font families: see typography.css for the faces and fallbacks */
+  --fp-font-text: "Bricolage Grotesque", "Bricolage Fallback", Arial, sans-serif;
+  --fp-font-mono: "Courier Prime", "Courier Fallback", "Courier New", monospace;
+  --fp-font-hand: "Caveat", "Bradley Hand", cursive;
 
   /* Layout */
-  --fp-content-width: 720px;
+  --fp-content-width: 45rem; /* 720px at the default 16px; grows with the reader's font size */
 
   /* Transitions */
   --fp-transition: 0.3s ease;
@@ -36,10 +44,24 @@
   /* Border radius */
   --fp-radius: 8px;
 
-  /* Variable font axes */
-  --fp-wght-body: 450;
-  --fp-wdth-body: 100;
-  --fp-text-GRAD: 88;
+  /* Variable font axes, used through font-weight and font-stretch.
+     --fp-wght-shift lowers every weight in dark mode, where light text on a dark
+     ground looks heavier. None of the fonts has a grade (GRAD) axis, so weight does the job. */
+  --fp-wght-shift: 0;
+  --fp-wght-text: calc(400 + var(--fp-wght-shift));
+  --fp-wght-strong: calc(650 + var(--fp-wght-shift));
+  --fp-wght-heading: calc(700 + var(--fp-wght-shift));
+  --fp-wght-display: calc(800 + var(--fp-wght-shift));
+  --fp-wdth-display: 75%;
+  /* Display tracking tightens a little as the type grows */
+  --fp-track-display: clamp(-0.015em, 0.005em - 0.1vw, -0.005em);
+}
+
+/* Display type opens up from 75% to 82% width on wide screens */
+@media (min-width: 56.25em) {
+  :root {
+    --fp-wdth-display: 82%;
+  }
 }
 
 /* Dark mode */
@@ -52,6 +74,7 @@
   --fp-border: #2a2a2a;
   --fp-backdrop: #171717;
   --fp-pen: #ff8f80;
+  --fp-wght-shift: -25;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -64,5 +87,6 @@
     --fp-border: #2a2a2a;
     --fp-backdrop: #171717;
     --fp-pen: #ff8f80;
+    --fp-wght-shift: -25;
   }
 }

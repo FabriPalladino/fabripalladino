@@ -11,15 +11,22 @@
 }
 
 html {
-  -moz-text-size-adjust: none;
-  -webkit-text-size-adjust: none;
-  text-size-adjust: none;
+  /* 100%, not none: stops iOS from enlarging text in landscape
+     without blocking text scaling in browsers that honour this property. */
+  -moz-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
 
 body {
   min-height: 100vh;
   line-height: 1.6;
+}
+
+/* Thinner rendering on macOS only helps light text on a dark ground. */
+[data-theme="dark"] body {
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 img,
