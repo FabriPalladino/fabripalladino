@@ -200,18 +200,21 @@
   margin-bottom: var(--fp-space-sm);
 }
 
+/* The typewriter lines share the body size: Courier Prime is wider and lighter
+   than Bricolage, so at the same size it reads as a quiet label, not a second headline. */
 .hero__subtitle {
   font-family: var(--fp-font-mono);
-  font-size: var(--fp-text-xl);
+  font-size: var(--fp-text-base);
   color: var(--fp-text-muted);
   font-weight: 400;
-  line-height: 1.3;
-  max-width: 30em;
+  line-height: 1.45;
+  max-width: 34em;
+  hyphens: manual;
 }
 
 .hero__intro {
   margin-top: var(--fp-space-md);
-  font-size: var(--fp-text-lg);
+  font-size: var(--fp-text-base);
   max-width: 40em;
 }
 
@@ -294,8 +297,11 @@
   color: var(--fp-text-muted);
 }
 
+/* The excerpt sits inside the card's link, which is set in the typewriter.
+   In a preview it reads as text, so it takes the text face. */
 .post-list__description {
   margin-top: var(--fp-space-xs);
+  font-family: var(--fp-font-text);
   color: var(--fp-text-muted);
 }
 

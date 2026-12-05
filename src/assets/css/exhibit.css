@@ -5,7 +5,7 @@
 /* The name stays the page's h1; the thesis is the large line. */
 .hero__name {
   font-family: var(--fp-font-mono);
-  font-size: var(--fp-text-lg);
+  font-size: var(--fp-text-base);
   font-weight: 400;
   font-stretch: normal;
   line-height: 1.3;
@@ -22,7 +22,7 @@
   font-size: var(--fp-text-hero);
   font-weight: var(--fp-wght-display);
   font-stretch: var(--fp-wdth-display);
-  line-height: 1.05;
+  line-height: 1;
   letter-spacing: var(--fp-track-display);
   text-wrap: balance;
 }
@@ -34,7 +34,7 @@
 .hero__thesis-turn {
   position: relative;
   width: fit-content;
-  margin-top: 0.12em;
+  margin-top: 0.04em;
 }
 
 .pen-stroke {

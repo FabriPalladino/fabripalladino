@@ -78,11 +78,30 @@
   translate: -50% 0;
   z-index: -1;
   overflow: clip;
+  container-type: size;
 }
 
+/* Each letter is sized from its own section: the part below the top rule
+   fills --share of the section's height. With line-height 1 and top -0.52em,
+   Bodoni Moda's baseline sits 0.3425em below the rule.
+   Sizes alternate after the hero: every page opens with a hero <section>,
+   so even sections (the first after the hero, then every other one) get a
+   small letter and odd sections a large one. Large letters keep a floor so
+   a short section still gets a big one; all are capped at 125vw so tall
+   stacked sections on phones don't get a letter several screens wide. */
 .section__backdrop .backdrop-letter {
+  --fp-backdrop-share: 0.45;
+  --fp-backdrop-floor: 28rem;
   top: -0.52em;
-  font-size: clamp(20rem, 62vw, 34rem);
+  font-size: min(
+    max(var(--fp-backdrop-floor), calc(var(--fp-backdrop-share) * 100cqh / 0.3425)),
+    125vw
+  );
+}
+
+.page__main section:nth-of-type(even) > .section__backdrop .backdrop-letter {
+  --fp-backdrop-share: 0.25;
+  --fp-backdrop-floor: 0rem;
 }
 
 .page__main section:nth-of-type(even) > .section__backdrop .backdrop-letter {

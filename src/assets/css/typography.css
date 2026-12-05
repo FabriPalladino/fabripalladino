@@ -125,7 +125,7 @@ h1 {
   font-weight: var(--fp-wght-display);
   font-stretch: var(--fp-wdth-display);
   letter-spacing: var(--fp-track-display);
-  line-height: 1.05;
+  line-height: 1;
 }
 
 h2 {
@@ -152,12 +152,6 @@ h6 {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   font-feature-settings: "case";
-}
-
-@media (min-width: 56.25em) {
-  h1 {
-    line-height: 1;
-  }
 }
 
 /* ——— Blockquote ——— */
