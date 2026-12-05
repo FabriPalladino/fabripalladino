@@ -1,0 +1,23 @@
+name: Draft markers
+
+# Runs on every pull request, with no path filter, so the check always reports.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  draft-markers:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Look for bridge and missing markers in posts
+        run: node scripts/check-markers.mjs

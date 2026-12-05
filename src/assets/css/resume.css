@@ -1,5 +1,5 @@
 /* ————————————————————————————————
-   Resume: jobs, skills on scraps of paper, lists of facts.
+   Resume: jobs, skills outlined in pencil, lists of facts.
    ———————————————————————————————— */
 
 .small-type {
@@ -87,59 +87,53 @@
   padding-left: 0.2rem;
 }
 
+/* Each skill is outlined in pencil straight on the wall: no paper, no shadow,
+   just an uneven graphite line that overshoots its corners. The outline is a mask
+   over the text colour, so it follows the light and dark themes. */
 .scraps li {
-  --fp-tilt: -1.2deg;
-  --fp-scrap: #fffdf6;
+  --fp-tilt: -1deg;
+  --fp-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M-0.8 6 Q30 1 60 4 T101 5' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M99.2 -4 Q100.6 40 98.8 104' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M101 95 Q60 99 30 96 T-1 97' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0.9 103 Q-0.4 50 1.4 -3' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M40 6.5 Q70 3 97 7' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
+  position: relative;
   padding: 0.4rem 0.75rem 0.3rem;
-  background: var(--fp-scrap);
   font-family: var(--fp-font-mono);
   font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.95rem);
   letter-spacing: 0.02em;
-  color: #1a1a1a;
+  color: var(--fp-text);
   rotate: var(--fp-tilt);
-  box-shadow:
-    0 1px 1px rgb(0 0 0 / 0.1),
-    0 6px 8px -6px rgb(0 0 0 / 0.35);
-  transition:
-    rotate 0.25s ease,
-    translate 0.25s ease,
-    box-shadow 0.25s ease;
+}
+
+.scraps li::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fp-text);
+  opacity: 0.45;
+  -webkit-mask: var(--fp-outline) center / 100% 100% no-repeat;
+  mask: var(--fp-outline) center / 100% 100% no-repeat;
+  pointer-events: none;
 }
 
 .scraps li:nth-child(3n + 2) {
-  --fp-tilt: 0.9deg;
-  --fp-scrap: #fff6b8;
+  --fp-tilt: 0.7deg;
+  --fp-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M-1 4 Q45 8 101 3' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M98.6 -3 Q99.8 55 99.1 103' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M100.6 97 Q55 93 -0.8 98' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M1.2 104 Q0.2 45 0.6 -4' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M8 3.6 Q35 7 62 3.2' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .scraps li:nth-child(4n + 3) {
-  --fp-tilt: -0.4deg;
+  --fp-tilt: -0.3deg;
+  --fp-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0.4 5 Q20 2 50 5 T100.8 3' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M99.4 -2 Q98.6 48 99.6 104' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M101.2 96 Q70 100 40 97 T0.2 96' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0.8 102 Q1.6 50 -0.2 -2' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M30 96.5 Q55 99.5 80 97' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .scraps li:nth-child(5n + 4) {
-  --fp-tilt: 1.2deg;
-  --fp-scrap: #f6f1e4;
+  --fp-tilt: 1deg;
 }
 
 .scraps li:nth-child(7n + 1) {
-  --fp-tilt: -1.4deg;
+  --fp-tilt: -1.2deg;
+  --fp-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M0.4 5 Q20 2 50 5 T100.8 3' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M99.4 -2 Q98.6 48 99.6 104' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M101.2 96 Q70 100 40 97 T0.2 96' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M0.8 102 Q1.6 50 -0.2 -2' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M30 96.5 Q55 99.5 80 97' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 .skill-set:nth-child(2n) .scraps li:nth-child(3n + 1) {
-  --fp-scrap: #fff6b8;
-}
-
-.scraps li:hover {
-  rotate: 0deg;
-  translate: 0 -2px;
-  box-shadow:
-    0 1px 1px rgb(0 0 0 / 0.1),
-    0 10px 12px -8px rgb(0 0 0 / 0.4);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scraps li {
-    transition: none;
-  }
+  --fp-outline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%23000' stroke-width='1' stroke-linecap='round' vector-effect='non-scaling-stroke'%3E%3Cpath vector-effect='non-scaling-stroke' d='M-1 4 Q45 8 101 3' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M98.6 -3 Q99.8 55 99.1 103' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M100.6 97 Q55 93 -0.8 98' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M1.2 104 Q0.2 45 0.6 -4' stroke-opacity='1'/%3E%3Cpath vector-effect='non-scaling-stroke' d='M8 3.6 Q35 7 62 3.2' stroke-opacity='.5'/%3E%3C/g%3E%3C/svg%3E");
 }
 
 /* ——— Facts: education, certifications, languages ——— */
