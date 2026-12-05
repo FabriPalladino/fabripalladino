@@ -1,0 +1,63 @@
+/* ————————————————————————————————
+   About: what I work on, as a spec sheet.
+   A typewriter label on the left, the line of work and its tools on the right.
+   ———————————————————————————————— */
+.spec {
+  margin-top: var(--fp-space-md);
+}
+
+.spec > div {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.35rem 1.5rem;
+  padding: 1.4rem 0 1.5rem;
+  border-top: 1px solid var(--fp-border);
+}
+
+.spec > div:last-child {
+  border-bottom: 1px solid var(--fp-border);
+}
+
+.spec dt {
+  font-family: var(--fp-font-mono);
+  font-size: var(--fp-text-sm);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--fp-text-muted);
+}
+
+.spec dd {
+  margin: 0;
+}
+
+.spec dd > p:first-child {
+  font-size: var(--fp-text-lg);
+  font-weight: var(--fp-wght-strong);
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+  hyphens: manual;
+}
+
+.spec dd .small-type {
+  margin-top: 0.45rem;
+}
+
+.spec .spec__end dd > p:first-child {
+  font-weight: var(--fp-wght-text);
+  color: var(--fp-text-muted);
+}
+
+.spec__cta {
+  margin-top: var(--fp-space-md);
+}
+
+@media (min-width: 37.5em) {
+  .spec > div {
+    grid-template-columns: 11rem 1fr;
+  }
+
+  .spec dt {
+    padding-top: 0.3rem;
+  }
+}
