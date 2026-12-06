@@ -1,10 +1,9 @@
 ---
 title: "AI and the Care Bears"
 date: 2026-12-01
-description: "Three stories the opening talks at AI conferences keep telling, checked: that it failed to give us our time back, that real thinking only happens on pen and paper, and that ignoring AI writing protects quality."
+description: "AI conference openings keep telling the same three stories, about time, thinking and who deserves an answer. I didn't nod, so I checked them."
 tags: ["ai", "writing"]
 layout: layouts/post.njk
-draft: true
 ---
 
 Lately, I've noticed a trend in the openings of AI conferences. Someone who made their name before all this takes the stage and asks us to slow down and trust the craft that got them there: the critical thinking, the human side of things.
