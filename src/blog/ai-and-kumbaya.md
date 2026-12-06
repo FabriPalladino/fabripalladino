@@ -1,48 +1,68 @@
 ---
 title: "AI and the Care Bears"
 date: 2026-12-01
-description: "Refusing to read anything written with AI is an easy stance once you have made it. For everyone else, it can be the way through the door."
+description: "Three stories the opening talks at AI conferences keep telling, checked: that it failed to give us our time back, that real thinking only happens on pen and paper, and that ignoring AI writing protects quality."
 tags: ["ai", "writing"]
 layout: layouts/post.njk
 draft: true
 ---
 
-I deeply enjoy it when a conference surprises me. I walk in expecting one thing and walk out with a completely different thought to mull over and cherish. This time, the surprise was not the good kind.
+Lately, I am noticing a trend in the openigs of AI conferences. Someone who made their name before all this takes the stage and asks us to slow down and trust the craft that got them there: the critical thinking, the human side of things.
+It's a little bit Care Bears: recovering professionals holding on to what made them big. Less a keynote than a support group with slides.
+The chat fills with hearts, the faces nod. Nothing says "real human connection" like a heart emoji sent from a muted mic.
+I didn't nod. So I wrote this post with AI.
 
-<!-- SCENE NEEDED: one concrete detail from the room you can vouch for. Where were you sitting, what was on the slide, what did the person next to you do when the room nodded? -->
+So let me check a few of the stories we tell about AI, and see whether they hold up. Starting with the most popular one.
 
-It seems to be a trend of late to dress up AI sessions with comforting words, recovering professionals giving each other pats on the shoulder. And then there are the UX heroes of our industry. You know them: always on the right side of usability and accessibility, and so busy being right that they have lost touch with the messy reality where the work actually happens. They all tend to start their talks the same way now: warm, earnest, a little bit Care Bears, everyone agreeing with everyone.
+## The first story: free time
 
-One phrase kept coming back: AI slop. With it came a kind of moral line. One of the organisers said, more or less, that he doesn't answer when he can tell something was written with AI, and that we should take the time to organise our thoughts with pen and paper. The room nodded. I didn't.
+This is my favorite story and it goes like this: AI saves time, really? When was the last time you had a free Friday?
 
-## Easy to say
+The line is right about the hours. In my experience, you don't get them back. You fill them. The draft that took an afternoon now takes twenty minutes, so you write three. The prototype that took a week now takes two days, so the client asks for two more variants. The time you saved lands back on your desk, as more work.
 
-I understand where it comes from. There is a lot of empty text out there, generated in seconds and read by no one, and nobody wants more of it.
+Where I disagree is what they make of it. It has happened before. The washing machine and the vacuum cleaner were supposed to free up the household. The historian Ruth Schwartz Cowan showed, in *More Work for Mother*, that the hours spent on housework barely moved: standards rose to meet the new machines. Email made messages instant, and we ended up answering more of them. Nobody calls the washing machine a failure. Faster tools have always made the pile grow.
 
-But "I don't answer if AI wrote it" is easy to say once you have made it, when your name opens doors and people read you because they already know you, not because your application survived a filter. From there, it's easy to play the hero who still takes the slow road and still has time to think on paper. That time is a privilege, and so is the established name.
+## Four thousand weeks
 
-## The market we actually face
+Oliver Burkeman explains this better than I can. In *Four Thousand Weeks*, named after the rough length of a human life, he describes the efficiency trap: the more efficiently you work, the more work comes your way, and the more he you believe you will finally get on top of everything.
 
-Look at what a job posting asks for in Brussels today. Two or three languages are a baseline, not a bonus. Add many years of experience, a portfolio, and a cover letter that says the right things in the right tone, often in a language you learned at school or on the job. Every extra requirement is another place where you can be filtered out before anyone reads what you actually think.
+You won't. Nobody will. The list is infinite, and we are not.
 
-<!-- SCENE NEEDED: a real posting or application you remember. Which languages did it ask for, and what did writing that cover letter cost you? -->
+Burkeman isn't against productivity. What he calls an illusion is the promise behind it, a day when everything is done and real life can finally begin. We are finite. We will always have to choose what to leave undone.
 
-English is not my first language. I can think clearly in it, and I can design, argue and explain in it. But writing it well, in the right register and without the small mistakes that make a reader decide you are less capable than you are, takes me longer than it takes a native speaker. Every time.
+Seen this way, "AI doesn't save time" stops being an AI problem. It is the human condition, with a new tool in its hand.
 
-AI closes part of that gap. Not the thinking, but the friction between the thinking and the page. There is nothing wrong with using it to get through.
+That is also why the Care Bears mood doesn't help me much. Treating AI as a moral emergency suggests something new is being taken from us. Most of what worries us is very old: too much to do, and the hope that the next tool will finally fix that.
 
-## The thought is still mine
+## The second story: pen and paper
 
-Using AI to write is not the same as having nothing to say. The ideas in this post are mine, and the irritation is definitely mine. What a tool helps with is the shape: a sentence that runs too long, a word that is almost right, an idiom that doesn't exist in the language I think in. That is not slop. It is what an editor or a native-speaking friend has always done, for the people lucky enough to have one.
+The second story usually follows the first. Before you open the AI, sit with a blank sheet of paper for fifteen minutes and think. Go to the machine first, the reasoning goes, and it hands you an answer before you have done any thinking.
 
-Slop is text with no one behind it. The problem is the empty intention, not the tool. If you refuse to answer anything AI touched, you are not filtering out slop. You are filtering out the people who needed help to be heard.
+I like pen and paper. Some of my best ideas started as a messy sketch, and fifteen minutes with a blank page is a good habit. But the paper only ever held the thinking.
 
-## Pen and paper, sure
+Thinking happens when you wrestle with an idea: when you question it and notice it doesn't hold. You can do that with a pencil, or in a back-and-forth with a model that pushes back on you. You can also skip it with either. A notebook full of copied quotes is no more thoughtful than a draft you argued with.
 
-I like pen and paper too, and slowing down to think is good advice. But it is advice, not a moral test, and it lands differently when it comes from a stage, from someone the market has already said yes to.
+## The third story: who gets an answer
 
-So here is the standard I would rather hold: judge the thought, not the tools. Ask whether someone has something to say, not whether they had help saying it.
+The third story is the one that stays with me: if it reads like AI, it doesn't deserve an answer. Some people now run what their colleagues send them through an AI detector.
 
-<!-- CLOSING IMAGE: the house style ends on an image ("Someone tied the string before the bowl reached the table"). If you have one from that day, it goes here. Otherwise the line below works as the close. -->
+I understand the reflex. Nobody wants to spend their limited attention on text that no one really wrote. Filtering is a reasonable response to finitude too.
 
-Yes, I used AI to help me write this. I'd still like you to answer.
+But look at who can afford that filter. Someone with an established name, whose inbox is full of people who want something from them, can ignore a message and lose nothing. The person who wrote it on the other hand...
+
+Today's job market asks for two or three languages, many years of experience, and a cover letter in the right tone, often in a language you learned at school or on the job.
+It has to please a keyword filter and a hiring manager. Only one of them will read it to the end
+
+For a lot of people, AI is how they get a fair first read. Refusing to answer them filters out the people who needed help to be heard, along with the slop.
+
+So "I don't answer AI" is less a quality standard than a kind of snobbery, the comfortable kind you can only afford once you've made it. I don't think it's meant badly. I think it's easy to forget what the door looks like from the outside once you're through it. Judge the thought, not the tools.
+
+## So what do we do with it
+
+If AI doesn't give us time, it can still change where our time goes, and that part is up to us.
+
+For me, AI is useful where it removes friction I didn't choose: writing in English, which is not my first language, or the tenth version of a proposal. It stops being useful when I let it decide how much I should produce.
+
+The hours a tool frees up are not automatically mine. I have to claim them, and accept that claiming them means some things won't get done. That is how all of us have always worked.
+
+Four thousand weeks. Let's spend a few of them on what matters, with or without AI.
