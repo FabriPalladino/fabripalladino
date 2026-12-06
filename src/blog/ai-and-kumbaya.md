@@ -1,7 +1,7 @@
 ---
 title: "AI and the Care Bears"
 date: 2026-12-01
-description: "Debunking three myths about AI: that it failed to give us our time back, that real thinking only happens on pen and paper, and that ignoring AI writing protects quality."
+description: "Three stories the opening talks at AI conferences keep telling, checked: that it failed to give us our time back, that real thinking only happens on pen and paper, and that ignoring AI writing protects quality."
 tags: ["ai", "writing"]
 layout: layouts/post.njk
 draft: true
