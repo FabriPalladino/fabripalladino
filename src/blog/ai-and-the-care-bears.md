@@ -1,22 +1,24 @@
 ---
 title: "AI and the Care Bears"
 date: 2026-12-01
-description: "Three stories the opening talks at AI conferences keep telling, checked: that it failed to give us our time back, that real thinking only happens on pen and paper, and that ignoring AI writing protects quality."
+description: "AI conference openings keep telling the same three stories, about time, thinking and who deserves an answer. I didn't nod, so I checked them."
 tags: ["ai", "writing"]
 layout: layouts/post.njk
-draft: true
 ---
 
-Lately, I am noticing a trend in the openigs of AI conferences. Someone who made their name before all this takes the stage and asks us to slow down and trust the craft that got them there: the critical thinking, the human side of things.
+Lately, I've noticed a trend in the openings of AI conferences. Someone who made their name before all this takes the stage and asks us to slow down and trust the craft that got them there: the critical thinking, the human side of things.
+
 It's a little bit Care Bears: recovering professionals holding on to what made them big. Less a keynote than a support group with slides.
+
 The chat fills with hearts, the faces nod. Nothing says "real human connection" like a heart emoji sent from a muted mic.
-I didn't nod. So I wrote this post with AI.
+
+I didn't nod. So I wrote this post with the help of AI.
 
 So let me check a few of the stories we tell about AI, and see whether they hold up. Starting with the most popular one.
 
 ## The first story: free time
 
-This is my favorite story and it goes like this: AI saves time, really? When was the last time you had a free Friday?
+This is my favourite story and it goes like this: AI saves time, really? When was the last time you had a free Friday?
 
 The line is right about the hours. In my experience, you don't get them back. You fill them. The draft that took an afternoon now takes twenty minutes, so you write three. The prototype that took a week now takes two days, so the client asks for two more variants. The time you saved lands back on your desk, as more work.
 
@@ -48,10 +50,10 @@ The third story is the one that stays with me: if it reads like AI, it doesn't d
 
 I understand the reflex. Nobody wants to spend their limited attention on text that no one really wrote. Filtering is a reasonable response to finitude too.
 
-But look at who can afford that filter. Someone with an established name, whose inbox is full of people who want something from them, can ignore a message and lose nothing. The person who wrote it on the other hand...
+But look at who can afford that filter. Someone with an established name, whose inbox is full of people who want something from them, can ignore a message and lose nothing. The person who wrote it, on the other hand…
 
 Today's job market asks for two or three languages, many years of experience, and a cover letter in the right tone, often in a language you learned at school or on the job.
-It has to please a keyword filter and a hiring manager. Only one of them will read it to the end
+It has to please a keyword filter and a hiring manager. Only one of them will read it to the end.
 
 For a lot of people, AI is how they get a fair first read. Refusing to answer them filters out the people who needed help to be heard, along with the slop.
 
