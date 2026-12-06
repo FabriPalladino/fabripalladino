@@ -1,7 +1,7 @@
 ---
 title: "Frameworks Change, People Don't"
 date: 2026-02-24
-description: "[bridge: Developers joke that CSS is a fight with the blinds. At 200% zoom, it's the thing holding the page together.]"
+description: "Developers joke that CSS is a fight with the blinds. At 200% zoom, it's the thing holding the page together."
 tags: ["css", "accessibility", "design"]
 layout: layouts/post.njk
 hero: grid
