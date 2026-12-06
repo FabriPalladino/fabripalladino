@@ -12,7 +12,7 @@ It's a little bit Care Bears: recovering professionals holding on to what made t
 
 The chat fills with hearts, the faces nod. Nothing says "real human connection" like a heart emoji sent from a muted mic.
 
-I didn't nod. So I wrote this post with AI.
+I didn't nod. So I wrote this post with the help of AI.
 
 So let me check a few of the stories we tell about AI, and see whether they hold up. Starting with the most popular one.
 
