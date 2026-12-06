@@ -14,7 +14,7 @@ The chat fills with hearts, the faces nod. Nothing says "real human connection" 
 
 I didn't nod. So I wrote this post with the help of AI.
 
-So let me check a few of the stories we tell about AI, and see whether they hold up. Starting with the most popular one.
+Let me check a few of the stories we tell about AI, and see whether they hold up. Starting with the most popular one.
 
 ## The first story: free time
 
