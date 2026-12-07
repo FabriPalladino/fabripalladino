@@ -1,7 +1,7 @@
 ---
 title: "Tied with String"
 date: 2026-05-12
-description: "A scrap of French kitchen technique, and the small daily labor we keep handing off to someone else."
+description: "A scrap of French kitchen technique, and the small daily labor we keep handing off to the person at the end of the line."
 tags: ["ux-in-the-kitchen"]
 layout: layouts/post.njk
 hero: letter

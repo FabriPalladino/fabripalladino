@@ -49,6 +49,11 @@ export default function (eleventyConfig) {
     });
   });
 
+  // ISO date (YYYY-MM-DD) for machine-readable metadata
+  eleventyConfig.addFilter("isoDate", (dateObj) => {
+    return new Date(dateObj).toISOString().slice(0, 10);
+  });
+
   // Background letters: the first letter or digit of a text, as a capital
   const initial = (text) => {
     const match = String(text ?? "").match(/[\p{L}\p{N}]/u);
