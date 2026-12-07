@@ -8,7 +8,7 @@ One page, in two parts. The voice rules (the test, the ban list, abstraction nee
 
 **A scene to open.**
 
-> There's a small moment, in an otherwise decent bowl of soup, when your spoon catches a sprig of rosemary. Not a sprig anymore — a small green skeleton, pine-needle stiff, with the herbal flavor mostly cooked out of it. You navigate it to the edge of your bowl. You eat around it. The soup was working; for a second the soup wasn't.
+> There's a small moment, in an otherwise decent bowl of soup, when your spoon catches a sprig of rosemary. Not a sprig anymore: a small green skeleton, pine-needle stiff, with the herbal flavor mostly cooked out of it. You navigate it to the edge of your bowl. You eat around it. The soup is still good. But now every spoonful comes with a quick inspection.
 
 **One principle, said plainly.**
 
@@ -16,7 +16,7 @@ One page, in two parts. The voice rules (the test, the ban list, abstraction nee
 
 **An image to close.**
 
-> To me, that's the ethic: do the small, unglamorous work close to the source, where it is cheapest and clearest, so the person at the end can simply get on with what they came to do. Good design often feels like nothing happened. Someone tied the string before the bowl reached the table.
+> Most days, I still try to do the small, unglamorous work close to the source, where it is cheapest and clearest, so the person at the end can simply get on with what they came to do. Good design often feels like nothing happened. Someone tied the string before the bowl reached the table.
 
 **Other shapes.** A post can end on a line of dialogue, return to its first line, or stop on a hard truth after lighter moments (Sedaris). Choose the ending first and work backward (Gladwell). Length follows the material: a short true piece beats a padded one, and most posts land somewhere between 300 and 1,000 words.
 
