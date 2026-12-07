@@ -14,9 +14,12 @@
   --fp-space-xs: 0.5rem;
   --fp-space-sm: 1rem;
   --fp-space-md: 2rem;
-  --fp-space-lg: 4rem;
-  --fp-space-xl: 6rem;
-  --fp-space-2xl: 8rem;
+  /* The large steps shrink on small screens, interpolating between 320px
+     and 1200px like the type scale: section padding and the space above
+     the hero stay generous on desktop without leaving a phone screen empty. */
+  --fp-space-lg: clamp(2.5rem, 1.955rem + 2.727vw, 4rem);
+  --fp-space-xl: clamp(3.5rem, 2.591rem + 4.545vw, 6rem);
+  --fp-space-2xl: clamp(4rem, 2.545rem + 7.273vw, 8rem);
 
   /* Typography scale (fluid)
      One modular scale, locked between 320px and 1200px viewports:
