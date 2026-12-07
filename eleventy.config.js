@@ -5,6 +5,10 @@ import { fileURLToPath } from "url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default function (eleventyConfig) {
+  // Dev server: list the network URLs too, so phones on the same Wi-Fi
+  // can open the site (it already listens on every interface)
+  eleventyConfig.setServerOptions({ showAllHosts: true });
+
   // Vite plugin
   eleventyConfig.addPlugin(EleventyVitePlugin, {
     viteOptions: {
