@@ -6,6 +6,11 @@ tags: ["ux-in-the-kitchen"]
 layout: layouts/post.njk
 hero: letter
 heroSide: left
+shareImage:
+  path: "/social/tied-with-string.png"
+  alt: "Tied with String, an essay by Fabrizio Palladino. A pen sketch of a bouquet garni: bay leaf, thyme and parsley tied with red string."
+  width: 1200
+  height: 627
 ---
 
 There's a small moment, in an otherwise decent bowl of soup, when your spoon catches a sprig of rosemary. Not a sprig anymore: a small green skeleton, pine-needle stiff, with the herbal flavor mostly cooked out of it. You navigate it to the edge of your bowl. You eat around it. The soup is still good. But now every spoonful comes with a quick inspection.
