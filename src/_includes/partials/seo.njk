@@ -8,6 +8,18 @@
 <meta property="og:url" content="{{ meta.url }}{{ page.url }}">
 <meta property="og:type" content="{% if layout == 'layouts/post.njk' %}article{% else %}website{% endif %}">
 <meta property="og:site_name" content="{{ meta.title }}">
+{% if layout == "layouts/post.njk" %}
+  {% set preview = shareImage or {
+    path: "/social/blog-share.jpg",
+    alt: "Fabrizio Palladino. Frontend, UX, and freelance work, from Brussels. A red pencil underlines the name.",
+    width: 1200,
+    height: 627
+  } %}
+  <meta property="og:image" content="{{ meta.url }}{{ preview.path }}">
+  {% if preview.width %}<meta property="og:image:width" content="{{ preview.width }}">{% endif %}
+  {% if preview.height %}<meta property="og:image:height" content="{{ preview.height }}">{% endif %}
+  {% if preview.alt %}<meta property="og:image:alt" content="{{ preview.alt }}">{% endif %}
+{% endif %}
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary">
