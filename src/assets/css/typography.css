@@ -95,7 +95,6 @@ p {
   max-width: 38em;
   hyphens: auto;
   hyphenate-limit-chars: 6 3 3;
-  text-wrap: pretty;
   letter-spacing: -0.005em;
   font-size: var(--fp-text-base);
   line-height: clamp(1.35em, 1.221rem + 1.4875vw, 1.6em);
@@ -103,6 +102,15 @@ p {
 
 li {
   text-wrap: pretty;
+}
+
+/* Only on wider measures. Safari's text-wrap: pretty evens out every line of a
+   paragraph, not just the last one, so on a phone's narrow column it pulls lines
+   in well short of the right edge. Plain greedy wrapping fills each line there. */
+@media (min-width: 37.5em) {
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* ——— Headings ——— */
