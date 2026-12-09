@@ -26,13 +26,13 @@ heroOver: 7rem
       <p class="bizcard__name">{{ meta.author }}</p>
       <p class="bizcard__role">Senior Frontend Developer</p>
       <ul class="bizcard__lines">
-        <li class="bizcard__email"><a href="mailto:{{ meta.email }}">{{ meta.email | replace("@", "@<wbr>") | safe }}</a><svg class="bizcard__circle" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path pathLength="1" vector-effect="non-scaling-stroke" d="M210 8 C 120 -2, 18 8, 8 34 C 0 58, 120 68, 220 62 C 290 56, 300 26, 262 12 C 240 5, 200 6, 176 12"/></svg></li>
+        <li class="bizcard__email"><a href="mailto:{{ meta.email }}" data-umami-event="click-email">{{ meta.email | replace("@", "@<wbr>") | safe }}</a><svg class="bizcard__circle" viewBox="0 0 300 70" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path pathLength="1" vector-effect="non-scaling-stroke" d="M210 8 C 120 -2, 18 8, 8 34 C 0 58, 120 68, 220 62 C 290 56, 300 26, 262 12 C 240 5, 200 6, 176 12"/></svg></li>
         <li><a href="https://www.linkedin.com/in/fabripalladino/">linkedin.com/in/<wbr>fabripalladino</a></li>
         <li><a href="https://github.com/fabripalladino">github.com/fabripalladino</a></li>
       </ul>
       <p class="bizcard__foot">Brussels · B2B through Ryoma</p>
     </div>
     <p class="bizcard__note"><svg viewBox="0 0 60 40" width="48" height="32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M56 8 C 40 4, 18 10, 6 30"/><path d="M4 18 L 6 31 L 18 27"/></svg>Email is always welcome.</p>
-    <p class="copy-tools"><button type="button" class="copy-button" data-copy="{{ meta.email }}">copy the email address</button> <span class="copy-status" role="status"></span></p>
+    <p class="copy-tools"><button type="button" class="copy-button" data-umami-event="copy-email" data-copy="{{ meta.email }}">copy the email address</button> <span class="copy-status" role="status"></span></p>
   </div>
 </section>
