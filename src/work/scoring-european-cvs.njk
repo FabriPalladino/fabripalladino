@@ -39,36 +39,16 @@ heroOver: 7rem
 <section class="section section--border">
   {% backdrop "Asking" %}
   <h2>Asking before building</h2>
-  <p>Before writing any code, I opened issue #3 proposing EU support through ESCO, the European Union’s classification of occupations and skills. The maintainer answered in three words.</p>
-  <blockquote>Make the PR.<cite class="cs-cite">The maintainer, on issue #3, 2 Dec 2026</cite></blockquote>
-  <p>While I worked, another contributor opened #8, an India market with its own <code>--market in</code> option and a new file for markets. Two people adding two flags for the same idea would have left the kit with a seam in the middle. So I cut my pull request down to the data source alone, and EU mode will arrive later as one more entry in that file: one <code>--market</code> option instead of two.</p>
-  <h3>What I chose not to do</h3>
-  <div class="cs-scope">
-    <div>
-      <p class="cs-label">In</p>
-      <ul>
-        <li><code>esco.py</code>, with the same interface as the O*NET module, so the scorer can swap one for the other</li>
-        <li>A matcher that returns exactly one occupation, or refuses</li>
-        <li>21 offline tests on trimmed real responses</li>
-        <li>ESCO pinned to v1.2.1</li>
-      </ul>
-    </div>
-    <div>
-      <p class="cs-label">Left out, on purpose</p>
-      <ul>
-        <li>The command-line option, which waits for #8</li>
-        <li>Languages other than English</li>
-        <li>Job outlook in EU mode: ESCO has none, and I’d rather say so than fake it</li>
-      </ul>
-    </div>
-  </div>
+  <p>This was my first open-source pull request, and my first real Python. Why make it easy? I could have contributed in the language I write every day. I picked one I couldn’t write, and asked strangers to review it. I didn’t start with code, though. I started by asking, partly out of good manners and partly because I couldn’t write the code yet. In issue #3 I proposed teaching the kit ESCO, the European Union’s own catalogue of occupations and skills, and said what I would and wouldn’t build. The maintainer answered in three words: “Make the PR.” It is how open source says “sounds great, you do it”.</p>
+  <p>My plan had a name, <code>--market eu</code>. It lasted until I read the rest of the kit and found <code>--market</code> already taken by three other scripts, for something else entirely. I renamed mine and felt very thorough. Then another contributor opened #8, an India market, with its own <code>--market in</code> and a new file for markets. Two newcomers were about to bolt two different switches onto the same idea, and the kit would have carried that seam for good.</p>
+  <p>I did the least heroic thing available: I made my pull request smaller. It adds the data source and nothing else. No new switch, no change to how the kit behaves today. Europe will arrive later as one more line in the same file as India, and the kit keeps a single <code>--market</code>. Also left out, on purpose: every language but English, and the job outlook, which ESCO doesn’t have and which I’d rather admit than fake.</p>
 </section>
 
 <section class="section section--border">
   {% backdrop "Trade-offs" %}
   <p class="cs-kicker">Beat one</p>
   <h2>Trade-offs under constraints</h2>
-  <p>The kit has two house rules: pull live data or stop, and nothing to install. I tested each way of getting ESCO data against them.</p>
+  <p>The kit lives by two house rules: pull live data or stop, and nothing to install. ESCO offers three ways in, and two of them broke a rule before I had written a line.</p>
   <figure class="cs-figure">
     <div class="cs-tablebox">
       <table class="cs-table">
@@ -84,22 +64,21 @@ heroOver: 7rem
     </div>
     <figcaption>Exhibit A · Three ways in, one that keeps both rules</figcaption>
   </figure>
-  <p>The web API brings its own risks, so I kept each one in a single place. ESCO announced in September 2026 that its API will require a key, with no date yet: every request goes through one method, so the key will go there. And unpinned, ESCO serves whatever edition is current. That edition changed while I worked: “frontend developer” found 480 jobs on 9 December and 439 on 11 December, both looking perfectly healthy. Pinned to v1.2.1, it still finds 480.</p>
-  <p class="cs-pen">a number that moves and still looks fine</p>
+  <p>The web API kept both rules and brought a risk of its own. ESCO has announced that its API will want a key, date unknown, so every request now goes through a single door, where that key will one day be checked.</p>
 </section>
 
 <section class="section section--border cs-centre">
   {% backdrop "Essential" %}
   <p class="cs-kicker">Beat two · the centrepiece</p>
   <h2>Essential is not the same as in&nbsp;demand</h2>
-  <p>The scorer weights skills by O*NET’s <code>hot</code> and <code>in_demand</code> flags, which come from counting real job ads. ESCO has neither. As it stood, every European skill would have scored zero. Deciding what to put in their place was the real work.</p>
+  <p>The kit weighs each skill by how much employers want it. The American catalogue says so with two yes-or-no flags, “hot” and “in demand”, counted from real job ads. ESCO has no such flags. Plugged in as it was, every European skill would have weighed nothing, and every European CV would have scored zero.</p>
   <div class="cs-bench">
     <div class="cs-panel">
       <p class="cs-label">Exhibit B · Search ESCO for “frontend developer”</p>
       <ol class="cs-results">
         <li><span class="cs-ring">property developer</span></li>
       </ol>
-      <p class="small-type">The first result. ESCO has no occupation called frontend developer: the job lives on as “front end developer”, an alternative name of <strong>user interface developer</strong>. Reading those names takes <code>full=true</code>, which takes ten results from 23 KB to 591 KB.</p>
+      <p class="small-type">The first result. The job lives on as “front end developer”, an alternative name of <strong>user interface developer</strong>.</p>
     </div>
     <div class="cs-panel">
       <p class="cs-label">Exhibit C · ESCO, for a user interface developer</p>
@@ -107,60 +86,32 @@ heroOver: 7rem
         <div><dt>Essential</dt><dd class="cs-stack"><span>design user interface</span><span>web programming</span><span>style sheet languages</span></dd></div>
         <div><dt>Optional</dt><dd class="cs-stack"><span class="cs-pencolor">JavaScript</span><span class="cs-pencolor">CSS</span><span>Perl</span></dd></div>
       </dl>
-      <p class="small-type">“Essential” describes the occupation, whoever the employer is. It says nothing about what employers are asking for this week.</p>
       <p class="cs-pen cs-pen--tilt">essential ≠ in demand</p>
     </div>
-    <div class="cs-panel cs-panel--wide">
-      <p class="cs-label">Exhibit D · When the matcher says no</p>
-      <div class="cs-tablebox cs-tablebox--flat">
-        <table class="cs-table">
-          <thead>
-            <tr><th style="width: 30%">You type</th><th style="width: 70%">The kit answers</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>frontend developer</strong></td><td>user interface developer, through its alternative name</td></tr>
-            <tr><td><strong>personal assistant</strong></td><td class="cs-no">Refuses: three occupations share that name. It lists them and lets you choose.</td></tr>
-            <tr><td><strong>AI engineer</strong></td><td class="cs-no">Refuses: in ESCO, AI is also an animal artificial insemination technician.</td></tr>
-            <tr><td><strong>frontend engineer</strong></td><td class="cs-no">Refuses, and suggests user interface developer.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-    <div class="cs-panel cs-panel--wide">
-      <p class="cs-label">The decision</p>
-      <dl class="cs-open">
-        <div><dt>The tempting fix</dt><dd>Read “essential” as “in demand”. Every European CV gets a score, and nobody notices that JavaScript now counts for nothing.</dd></div>
-        <div><dt>What I chose</dt><dd>ESCO supplies the vocabulary: occupations, their names, their skills. The demand flags stay off.</dd></div>
-        <div><dt>Where demand comes from</dt><dd>Real job postings. EU mode will require a few, and they will drive the ranking.</dd></div>
-        <div><dt>What a European user sees</dt><dd>No postings, no score. The kit stops and asks for them, instead of handing back a zero that looks like a result.</dd></div>
-      </dl>
-    </div>
   </div>
+  <p>The first problem was finding the job at all. ESCO has no occupation called frontend developer. I have been one for years; officially, I don’t exist. The job survives only as an alternative name of user interface developer, and the search, eager to please, offered property developer instead. Left alone, the kit would have taken that first answer and graded your CV against it with a straight face.</p>
+  <p>Even reading those alternative names had a price. They only come with the full record, so I asked for the full record, in English. ESCO sent it in English, and in about 27 other languages, in case I also wanted my job title in Maltese. Ten results weigh 23 KB without the extras and 591 KB with them: inclusion at all costs, paid by whoever is checking their CV on a phone.</p>
+  <p>I taught my part to say no instead. “Frontend developer” now finds user interface developer through its alternative name. “Personal assistant”, which three occupations share, gets a short list and a question. “AI engineer” is refused outright, because in ESCO the same letters also belong to an animal artificial insemination technician. A different kind of model training.</p>
+  <p>The second problem was more tempting. ESCO does sort each job’s skills into “essential” and “optional”, and that looked like a gift: call “essential” the new “in demand”, and every European CV gets a score at once. Then I read the list. For a user interface developer, “style sheet languages” is essential and CSS is optional. JavaScript is optional too, in the same drawer as Perl. I have spent my career writing JavaScript and CSS. Apparently, optionally.</p>
+  <p>ESCO isn’t wrong. “Essential” describes the job, whoever the employer is. It says nothing about what employers are asking for this week. I was the one about to read the menu as if it were the orders, and nobody reviewing the code would have noticed. A European developer would simply have been told that their JavaScript didn’t count.</p>
+  <p>It is also the most European document I have ever read, and I say that as a European. Ask America which skills matter and it goes and counts job ads. Ask Europe and it first settles what a skill is. JavaScript, I learned, is not a skill at all. It is “knowledge”. One side went shopping. The other wrote a careful treatise on the nature of food, in 28 languages.</p>
+  <p>In the end, ESCO supplies the vocabulary, and the demand flags stay off. When EU mode arrives, you’ll save a handful of real job ads for the role you want, and the kit will rank skills by how often those ads ask for them. Arrive without them, and it won’t flatter you with a zero that looks like a score. It will stop and ask you to bring the orders first.</p>
 </section>
 
 <section class="section section--border">
   {% backdrop "Collaboration" %}
   <p class="cs-kicker">Beat three</p>
   <h2>Discipline in collaboration</h2>
-  <ul class="cs-list">
-    <li>Read the O*NET module before writing anything, and gave ESCO the same interface, so the scorer can swap providers without changing how it uses them.</li>
-    <li>Ran the existing tests before changing anything, so I had a baseline.</li>
-    <li>Built the fixtures from trimmed real responses, not from what I expected the API to return. They keep the French labels, to prove they are never matched.</li>
-    <li>Shaped the pull request around another contributor’s open work instead of racing it.</li>
-    <li>Listed the known limits in the pull request, rather than leaving them for a reviewer to find.</li>
-  </ul>
-  <p class="cs-aside"><span class="cs-label">On using AI</span> I used AI as a mentor and a reviewer while learning Python, to explain idioms and challenge my reasoning, not to write the pull request for me.</p>
+  <p>New to Python and new to the codebase, I treated the existing code as my style guide. Before writing anything I read the O*NET module, and gave ESCO the same shape, so the scorer can swap one for the other without noticing. I ran the existing tests first, so that anything red later would be mine.</p>
+  <p>The test fixtures are trimmed copies of real ESCO answers, not what I expected ESCO to say, which after the property developer felt like the minimum. I even left the French labels in, as bait, to prove the code never takes it. And I listed the known limits in the pull request myself. A reviewer would find them anyway; better they find them in my handwriting.</p>
+  <p class="cs-aside"><span class="cs-label">On using AI</span> I used AI as a mentor and a reviewer while learning Python, to explain idioms and to challenge my reasoning, not to write the pull request for me.</p>
 </section>
 
 <section class="section section--border">
   {% backdrop "Outcome" %}
   <h2>Outcome</h2>
-  <dl class="spec">
-    <div><dt>Pull request</dt><dd><p><a href="https://github.com/Vets-Who-Code/ai-era-job-kit/pull/9">#9: Add ESCO occupation and skill provider</a></p></dd></div>
-    <div><dt>Status</dt><dd><p>Open, awaiting review</p><p class="small-type">As of 15 December 2026</p></dd></div>
-    <div><dt>Next</dt><dd><p>EU mode, as an <code>eu</code> entry beside India’s once #8 lands</p></dd></div>
-  </dl>
-  <p style="margin-top: var(--fp-space-lg)">This was my first open-source pull request and my first real Python, after years of front-end and JavaScript work.</p>
-  <blockquote>The hardest part wasn’t the language, it was deciding what the data was actually allowed to mean.</blockquote>
+  <p>The pull request is <a href="https://github.com/Vets-Who-Code/ai-era-job-kit/pull/9">#9</a>, open and waiting for review as I write this, on 15 December 2026. Europe’s switch comes next, as one more entry beside India’s, once #8 lands.</p>
+  <p>I expected Python to be the hard part. Python, it turned out, was fine.</p>
+  <blockquote>The hardest part wasn’t the language, it was translating the institutional jargon into something useful, by deciding at each step what the data was actually allowed to mean.</blockquote>
   <p class="spec__cta"><a href="/work/" class="cta-link cta-link--back">Back to work</a></p>
 </section>
