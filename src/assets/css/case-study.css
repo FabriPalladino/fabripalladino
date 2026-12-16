@@ -33,8 +33,6 @@
 .cs-vs > div { border-top: 1px solid var(--fp-border); padding-top: var(--fp-space-xs); }
 .cs-vs dt { font-weight: var(--fp-wght-strong); }
 .cs-vs dd { margin: 0.35rem 0 0; display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.cs-aside { margin-top: var(--fp-space-md); padding: var(--fp-space-sm) var(--fp-space-md); border-left: 4px solid var(--fp-accent); background: var(--fp-bg-surface); border-radius: 0 var(--fp-radius) var(--fp-radius) 0; }
-.cs-aside .cs-label { display: block; margin-bottom: 0.25rem; }
 /* The centrepiece bench breaks out of the column on wide screens. */
 @media (min-width: 56.25em) {
   .cs-bench { grid-template-columns: 1fr 1fr; width: min(64rem, calc(100vw - 4rem)); margin-left: 50%; translate: -50% 0; }
